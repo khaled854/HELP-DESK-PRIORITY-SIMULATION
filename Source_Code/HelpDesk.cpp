@@ -117,14 +117,15 @@ void HelpDesk::linearSearchAgent(string name) {
  */
 int HelpDesk::createRequest(string customerName, string issueType,
                              string description, int priority) {
-    // TODO: Implemented by Omar Mohamed
-    // 1. Get next ID
-    // 2. Get current timestamp
-    // 3. Add to requestQueue (enqueue)
-    // 4. Add to requestTree (insert)
-    // 5. Increment totalRequests
-    // 6. Return request ID
-    return 0;  // Placeholder
+    int id = getNextRequestId();
+    string timestamp = getCurrentTimestamp();
+
+    requestQueue.enqueue(id, customerName, issueType, description, priority, timestamp);
+    requestTree.insert(id, customerName, issueType, "", "Waiting", timestamp);
+
+    totalRequests++;
+    return id;
+    
 }
 
 /*
@@ -133,13 +134,17 @@ int HelpDesk::createRequest(string customerName, string issueType,
  * Purpose: Move request to escalation stack
  */
 bool HelpDesk::escalateRequest(int requestId, string agentName, string reason) {
-    // TODO: Implemented by Omar Mohamed
-    // 1. Search request in BST
-    // 2. If found, push to escalationStack
-    // 3. Update status in BST
-    // 4. Increment escalatedRequests
-    // 5. Return true if successful
-    return false;  // Placeholder
+      BSTNode* found = requestTree.search(requestId);
+    if (found == nullptr) {
+        return false;
+    }
+
+    string timestamp = getCurrentTimestamp();
+    requestTree.updateStatus(requestId, "Escalated");
+    escalationStack.push(requestId, agentName, reason, timestamp, 3);
+    escalatedRequests++;
+
+    return true;
 }
 
 /*
@@ -148,8 +153,11 @@ bool HelpDesk::escalateRequest(int requestId, string agentName, string reason) {
  * Purpose: Display escalated requests
  */
 void HelpDesk::viewEscalations() {
-    // TODO: Implemented by Omar Mohamed
-    // Call escalationStack.display()
+      if (escalationStack.isEmpty()) {
+        cout << "No escalated requests." << endl;
+    } else {
+        escalationStack.display();
+    }
 }
 
 /*
