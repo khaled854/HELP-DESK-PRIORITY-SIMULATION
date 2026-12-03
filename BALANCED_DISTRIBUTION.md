@@ -41,7 +41,8 @@
 10. `size()` - Get size
 
 **HelpDesk Integration (3 functions)**:
-11. `createRequest()` - Create new request (Queue + BST)
+11. `createRequest()` - Create new request
+    - Queue + BST integration
 12. `escalateRequest()` - Push to Stack
 13. `viewEscalations()` - Display Stack
 
@@ -58,7 +59,8 @@
 
 **Queue - Part 2 (6 functions)**:
 6. `~Queue()` - Destructor
-7. `dequeue()` - Remove highest priority ⚠️ (الأصعب في Queue)
+7. `dequeue()` - Remove highest priority
+   - ⚠️ الأصعب في Queue
 8. `isFull()` - Check full
 9. `display()` - Display all
 10. `clear()` - Clear all
@@ -90,10 +92,14 @@
 
 **BST - Basic Operations (7 functions)**:
 15. `BST()` - Constructor
-16. `insert()` - Add request (public)
-17. `insertHelper()` - Recursive insert (private)
-18. `search()` - Find request (public)
-19. `searchHelper()` - Recursive search (private)
+16. `insert()` - Add request
+    - Public function
+17. `insertHelper()` - Recursive insert
+    - Private helper
+18. `search()` - Find request
+    - Public function
+19. `searchHelper()` - Recursive search
+    - Private helper
 20. `isEmpty()` - Check empty
 21. `getCount()` - Get count
 
@@ -102,22 +108,33 @@
 ### 👤 Member 4: هبه رجب (Heba Ragab) - 14 functions
 
 **BST - Traversals & Updates (6 functions)**:
-1. `inorderTraversal()` - Inorder (public)
-2. `inorderHelper()` - Recursive inorder (private)
-3. `preorderTraversal()` - Preorder (public)
-4. `preorderHelper()` - Recursive preorder (private)
+1. `inorderTraversal()` - Inorder
+   - Public function
+2. `inorderHelper()` - Recursive inorder
+   - Private helper
+3. `preorderTraversal()` - Preorder
+   - Public function
+4. `preorderHelper()` - Recursive preorder
+   - Private helper
 5. `updateStatus()` - Update request status
 6. `updateResolvedTime()` - Update time
 
 **BST - Delete Operations (8 functions)**:
-7. `deleteRequest()` - Delete from BST (public)
-8. `deleteHelper()` - Recursive delete (private)
-9. `findMinNode()` - Find minimum (private)
-10. `findMin()` - Find minimum (public)
-11. `findMax()` - Find maximum (public)
+7. `deleteRequest()` - Delete from BST
+   - Public function
+8. `deleteHelper()` - Recursive delete
+   - Private helper
+9. `findMinNode()` - Find minimum
+   - Private helper
+10. `findMin()` - Find minimum
+    - Public function
+11. `findMax()` - Find maximum
+    - Public function
 12. `~BST()` - Destructor
-13. `clear()` - Clear BST (public)
-14. `clearHelper()` - Clear helper (private)
+13. `clear()` - Clear BST
+    - Public function
+14. `clearHelper()` - Clear helper
+    - Private helper
 
 ---
 
@@ -129,8 +146,10 @@
 3. `displayStatistics()` - System stats
 4. `getCurrentTimestamp()` - Get time
 5. `getNextRequestId()` - Generate ID
-6. `sortRequestsByPriority()` - Sorting Algorithm ⚠️ (R6 requirement)
-7. `linearSearchAgent()` - Linear Search ⚠️ (R6 requirement)
+6. `sortRequestsByPriority()` - Sorting Algorithm
+   - ⚠️ R6 requirement
+7. `linearSearchAgent()` - Linear Search
+   - ⚠️ R6 requirement
 8. `addAgent()` - Insert to LinkedList
 9. `removeAgent()` - Delete from LinkedList
 10. `viewPendingRequests()` - Display Queue
@@ -146,15 +165,20 @@
 1. `main()` - Main program loop
 2. `displayMainMenu()` - Main menu
 3. `clearInputBuffer()` - Clear buffer
-4. `getValidatedIntInput()` - Int validation ⚠️ (R8 requirement)
-5. `getValidatedStringInput()` - String validation ⚠️ (R8 requirement)
+4. `getValidatedIntInput()` - Int validation
+   - ⚠️ R8 requirement
+5. `getValidatedStringInput()` - String validation
+   - ⚠️ R8 requirement
 6. `handleViewOperations()` - View menu
-7. `runTests()` - Complete Test Suite ⚠️ (R10 requirement)
+7. `runTests()` - Complete Test Suite
+   - ⚠️ R10 requirement
 
 **HelpDesk View Functions (3 functions)**:
 8. `viewRequest()` - View single request
-9. `viewAllRequests()` - View all (BST inorder)
-10. `viewAllAgents()` - View agents (LinkedList)
+9. `viewAllRequests()` - View all
+   - BST inorder
+10. `viewAllAgents()` - View agents
+    - LinkedList
 
 **main.cpp Menu Handlers (3 functions)**:
 11. `handleAgentManagement()` - Agent menu
