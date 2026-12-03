@@ -21,8 +21,7 @@
  * Purpose: Initialize empty stack
  */
 Stack::Stack() {
-    // TODO: Implemented by Omar Mohamed
-    // Initialize top to -1 (empty stack)
+    top = -1;
 }
 
 /*
@@ -31,14 +30,22 @@ Stack::Stack() {
  * Purpose: Add escalation to stack
  */
 bool Stack::push(int requestId, string agentName, string reason, string timestamp, int priorityLevel) {
-    // TODO: Implemented by Omar Mohamed
-    // 1. Check if stack is full using isFull()
-    // 2. If full, return false
-    // 3. Increment top
-    // 4. Create new Escalation and assign values
-    // 5. Add to data[top]
-    // 6. Return true
-    return false;  // Placeholder
+     if (isFull()) {
+        return false;
+    }
+
+    top++;
+
+    Escalation newEscalation;
+    newEscalation.requestId = requestId;
+    newEscalation.agentName = agentName;
+    newEscalation.reason = reason;
+    newEscalation.timestamp = timestamp;
+    newEscalation.priorityLevel = priorityLevel;
+
+    data[top] = newEscalation;
+    return true;
+     
 }
 
 /*
@@ -47,15 +54,18 @@ bool Stack::push(int requestId, string agentName, string reason, string timestam
  * Purpose: Remove and return top escalation
  */
 Escalation Stack::pop() {
-    // TODO: Implemented by Omar Mohamed
-    // 1. Check if empty
-    // 2. If empty, display error and return empty Escalation
-    // 3. Get escalation at data[top]
-    // 4. Decrement top
-    // 5. Return the escalation
-    Escalation empty;
+      Escalation empty;
     empty.requestId = -1;
-    return empty;  // Placeholder
+
+    if (isEmpty()) {
+        cout << "Stack is empty! Cannot pop escalation." << endl;
+        return empty;
+    }
+
+    Escalation poppedEscalation = data[top];
+    top--;
+    return poppedEscalation;
+    
 }
 
 /*
@@ -64,13 +74,14 @@ Escalation Stack::pop() {
  * Purpose: View top without removing
  */
 Escalation Stack::peek() {
-    // TODO: Implemented by Omar Mohamed
-    // 1. Check if empty
-    // 2. If empty, return empty Escalation
-    // 3. Return copy of data[top]
-    Escalation empty;
+      Escalation empty;
     empty.requestId = -1;
-    return empty;  // Placeholder
+
+    if (isEmpty()) {
+        return empty;
+    }
+
+    return data[top];
 }
 
 /*
@@ -79,9 +90,11 @@ Escalation Stack::peek() {
  * Purpose: Check if stack is empty
  */
 bool Stack::isEmpty() {
-    // TODO: Implemented by Omar Mohamed
-    // Return true if top == -1
-    return true;  // Placeholder
+     if (top == -1) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 // ========================================
