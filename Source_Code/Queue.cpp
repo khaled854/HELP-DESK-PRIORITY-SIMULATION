@@ -21,8 +21,9 @@
  * Purpose: Initialize empty queue
  */
 Queue::Queue() {
-    // TODO: Implemented by Omar Mohamed
-    // Initialize frontIndex, rearIndex, count
+    frontIndex = 0;
+    rearIndex = -1;
+    count = 0;
 }
 
 /*
@@ -32,13 +33,24 @@ Queue::Queue() {
  */
 bool Queue::enqueue(int requestId, string customerName, string issueType,
                     string description, int priority, string timestamp) {
-    // TODO: Implemented by Omar Mohamed
-    // 1. Check if full
-    // 2. If full, return false
-    // 3. Add to queue (consider priority)
-    // 4. Update indices and count
-    // 5. Return true
-    return false;  // Placeholder
+     if (count == MAX_SIZE) {
+        return false;
+    }
+
+    ServiceRequest req;
+    req.requestId = requestId;
+    req.customerName = customerName;
+    req.issueType = issueType;
+    req.description = description;
+    req.priority = priority;
+    req.timestamp = timestamp;
+    req.status = "Waiting";
+
+    rearIndex++;
+    data[rearIndex] = req;
+    count++;
+
+    return true;
 }
 
 /*
@@ -47,23 +59,20 @@ bool Queue::enqueue(int requestId, string customerName, string issueType,
  * Purpose: View front request
  */
 ServiceRequest Queue::front() {
-    // TODO: Implemented by Omar Mohamed
-    // 1. Check if empty
-    // 2. Return front request
     ServiceRequest empty;
     empty.requestId = -1;
-    return empty;  // Placeholder
+    if (isEmpty()) {
+        return empty;
+    }
+    return data[frontIndex];
 }
-
 /*
  * Function: isEmpty
  * Owner: Omar Mohamed
  * Purpose: Check if empty
  */
 bool Queue::isEmpty() {
-    // TODO: Implemented by Omar Mohamed
-    // Return true if count == 0
-    return true;  // Placeholder
+    return count == 0;
 }
 
 /*
@@ -72,9 +81,7 @@ bool Queue::isEmpty() {
  * Purpose: Get current size
  */
 int Queue::size() {
-    // TODO: Implemented by Omar Mohamed
-    // Return count
-    return 0;  // Placeholder
+     return count;
 }
 
 // ========================================
