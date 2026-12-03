@@ -27,289 +27,249 @@
 ### 👤 Member 1: عمر محمد (Omar Mohamed) - 13 functions
 
 **Stack - Part 1 (5 functions)**:
-1. `Stack()`
-   Constructor
-2. `push()`
-   Add escalation
-3. `pop()`
-   Remove escalation
-4. `peek()`
-   View top
-5. `isEmpty()`
-   Check empty
+- `Stack()`
+  Constructor
+- `push()`
+  Add escalation
+- `pop()`
+  Remove escalation
+- `peek()`
+  View top
+- `isEmpty()`
+  Check empty
 
 **Queue - Part 1 (5 functions)**:
-6. `Queue()`
-   Constructor
-7. `enqueue()`
-   Add request
-8. `front()`
-   View front
-9. `isEmpty()`
-   Check empty
-10. `size()`
-    Get size
+- `Queue()`
+  Constructor
+- `enqueue()`
+  Add request
+- `front()`
+  View front
+- `isEmpty()`
+  Check empty
+- `size()`
+  Get size
 
 **HelpDesk Integration (3 functions)**:
-11. `createRequest()`
-    Create new request
-    Queue + BST integration
-12. `escalateRequest()`
-    Push to Stack
-13. `viewEscalations()`
-    Display Stack
+- `createRequest()`
+  Create new request
+  Queue + BST integration
+- `escalateRequest()`
+  Push to Stack
+- `viewEscalations()`
+  Display Stack
 
 ---
 
 ### 👤 Member 2: خالد طه (Khaled Taha) - 13 functions
 
 **Stack - Part 2 (5 functions)**:
-1. `~Stack()`
-   Destructor
-2. `isFull()`
-   Check full
-3. `size()`
-   Get size
-4. `display()`
-   Display all
-5. `clear()`
-   Clear all
+- `~Stack()`
+  Destructor
+- `isFull()`
+  Check full
+- `size()`
+  Get size
+- `display()`
+  Display all
+- `clear()`
+  Clear all
 
 **Queue - Part 2 (6 functions)**:
-<<<<<<< HEAD
-6. `~Queue()`
-   Destructor
-7. `dequeue()`
-   Remove highest priority
-8. `isFull()`
-   Check full
-9. `display()`
-   Display all
-10. `clear()`
-    Clear all
-11. `getHighestPriority()`
-    Find highest priority
-=======
-6. `~Queue()` - Destructor
-7. `dequeue()` - Remove highest priority
-8. `isFull()` - Check full
-9. `display()` - Display all
-10. `clear()` - Clear all
-11. `getHighestPriority()` - Find highest priority
->>>>>>> 4b0339be1b3d9fc9dc480b83c51cee7ca6f7ebbc
+- `~Queue()`
+  Destructor
+- `dequeue()`
+  Remove highest priority
+- `isFull()`
+  Check full
+- `display()`
+  Display all
+- `clear()`
+  Clear all
+- `getHighestPriority()`
+  Find highest priority
 
 **HelpDesk Integration (2 functions)**:
-12. `processNextRequest()`
-    Process from queue
-13. `resolveRequest()`
-    Resolve request
+- `processNextRequest()`
+  Process from queue
+- `resolveRequest()`
+  Resolve request
 
 ---
 
 ### 👤 Member 3: نور محمد (Nour Mohamed) - 21 functions
 
 **LinkedList - Complete (14 functions)**:
-1. `LinkedList()`
-   Constructor
-2. `~LinkedList()`
-   Destructor
-3. `insertAgent()`
-   Add agent
-4. `deleteAgent()`
-   Delete agent
-5. `searchAgent()`
-   Find agent
-6. `displayAgents()`
-   Display all
-7. `updateAgent()`
-   Update agent info
-8. `getCount()`
-   Get count
-9. `isEmpty()`
-   Check empty
-10. `assignRequest()`
-    Assign to agent
-11. `unassignRequest()`
-    Decrement requests
-12. `setAvailability()`
-    Change availability
-13. `findAvailableAgent()`
-    Find available
-14. `clear()`
-    Clear all agents
+- `LinkedList()`
+  Constructor
+- `~LinkedList()`
+  Destructor
+- `insertAgent()`
+  Add agent
+- `deleteAgent()`
+  Delete agent
+- `searchAgent()`
+  Find agent
+- `displayAgents()`
+  Display all
+- `updateAgent()`
+  Update agent info
+- `getCount()`
+  Get count
+- `isEmpty()`
+  Check empty
+- `assignRequest()`
+  Assign to agent
+- `unassignRequest()`
+  Decrement requests
+- `setAvailability()`
+  Change availability
+- `findAvailableAgent()`
+  Find available
+- `clear()`
+  Clear all agents
 
 **BST - Basic Operations (7 functions)**:
-15. `BST()`
-    Constructor
-16. `insert()`
-    Add request
-    Public function
-17. `insertHelper()`
-    Recursive insert
-    Private helper
-18. `search()`
-    Find request
-    Public function
-19. `searchHelper()`
-    Recursive search
-    Private helper
-20. `isEmpty()`
-    Check empty
-21. `getCount()`
-    Get count
+- `BST()`
+  Constructor
+- `insert()`
+  Add request
+  Public function
+- `insertHelper()`
+  Recursive insert
+  Private helper
+- `search()`
+  Find request
+  Public function
+- `searchHelper()`
+  Recursive search
+  Private helper
+- `isEmpty()`
+  Check empty
+- `getCount()`
+  Get count
 
 ---
 
 ### 👤 Member 4: هبه رجب (Heba Ragab) - 14 functions
 
 **BST - Traversals & Updates (6 functions)**:
-1. `inorderTraversal()`
-   Inorder
-   Public function
-2. `inorderHelper()`
-   Recursive inorder
-   Private helper
-3. `preorderTraversal()`
-   Preorder
-   Public function
-4. `preorderHelper()`
-   Recursive preorder
-   Private helper
-5. `updateStatus()`
-   Update request status
-6. `updateResolvedTime()`
-   Update time
+- `inorderTraversal()`
+  Inorder
+  Public function
+- `inorderHelper()`
+  Recursive inorder
+  Private helper
+- `preorderTraversal()`
+  Preorder
+  Public function
+- `preorderHelper()`
+  Recursive preorder
+  Private helper
+- `updateStatus()`
+  Update request status
+- `updateResolvedTime()`
+  Update time
 
 **BST - Delete Operations (8 functions)**:
-7. `deleteRequest()`
-   Delete from BST
-   Public function
-8. `deleteHelper()`
-   Recursive delete
-   Private helper
-9. `findMinNode()`
-   Find minimum
-   Private helper
-10. `findMin()`
-    Find minimum
-    Public function
-11. `findMax()`
-    Find maximum
-    Public function
-12. `~BST()`
-    Destructor
-13. `clear()`
-    Clear BST
-    Public function
-14. `clearHelper()`
-    Clear helper
-    Private helper
+- `deleteRequest()`
+  Delete from BST
+  Public function
+- `deleteHelper()`
+  Recursive delete
+  Private helper
+- `findMinNode()`
+  Find minimum
+  Private helper
+- `findMin()`
+  Find minimum
+  Public function
+- `findMax()`
+  Find maximum
+  Public function
+- `~BST()`
+  Destructor
+- `clear()`
+  Clear BST
+  Public function
+- `clearHelper()`
+  Clear helper
+  Private helper
 
 ---
 
 ### 👤 Member 5: مريم علاء (Mariam Alaa) - 13 functions
 
 **HelpDesk Core & Integration (13 functions)**:
-<<<<<<< HEAD
-1. `HelpDesk()`
-   Constructor
-2. `~HelpDesk()`
-   Destructor
-3. `displayStatistics()`
-   System stats
-4. `getCurrentTimestamp()`
-   Get time
-5. `getNextRequestId()`
-   Generate ID
-6. `sortRequestsByPriority()`
-   Sorting Algorithm
-   R6 requirement
-7. `linearSearchAgent()`
-   Linear Search
-   R6 requirement
-8. `addAgent()`
-   Insert to LinkedList
-9. `removeAgent()`
-   Delete from LinkedList
-10. `viewPendingRequests()`
-    Display Queue
-11. `searchRequestById()`
-    BST search
-12. `assignAgentToRequest()`
-    Manual assignment
-13. `processEscalation()`
-    Process escalation
-=======
-1. `HelpDesk()` - Constructor
-2. `~HelpDesk()` - Destructor
-3. `displayStatistics()` - System stats
-4. `getCurrentTimestamp()` - Get time
-5. `getNextRequestId()` - Generate ID
-6. `sortRequestsByPriority()` - Sorting Algorithm
-   
-7. `linearSearchAgent()` - Linear Search
-  
-8. `addAgent()` - Insert to LinkedList
-9. `removeAgent()` - Delete from LinkedList
-10. `viewPendingRequests()` - Display Queue
-11. `searchRequestById()` - BST search
-12. `assignAgentToRequest()` - Manual assignment
-13. `processEscalation()` - Process escalation
->>>>>>> 4b0339be1b3d9fc9dc480b83c51cee7ca6f7ebbc
+- `HelpDesk()`
+  Constructor
+- `~HelpDesk()`
+  Destructor
+- `displayStatistics()`
+  System stats
+- `getCurrentTimestamp()`
+  Get time
+- `getNextRequestId()`
+  Generate ID
+- `sortRequestsByPriority()`
+  Sorting Algorithm
+  R6 requirement
+- `linearSearchAgent()`
+  Linear Search
+  R6 requirement
+- `addAgent()`
+  Insert to LinkedList
+- `removeAgent()`
+  Delete from LinkedList
+- `viewPendingRequests()`
+  Display Queue
+- `searchRequestById()`
+  BST search
+- `assignAgentToRequest()`
+  Manual assignment
+- `processEscalation()`
+  Process escalation
 
 ---
 
 ### 👤 Member 6: نور وائل (Nour Wael) - 13 functions
 
 **Main Menu System (7 functions)**:
-<<<<<<< HEAD
-1. `main()`
-   Main program loop
-2. `displayMainMenu()`
-   Main menu
-3. `clearInputBuffer()`
-   Clear buffer
-4. `getValidatedIntInput()`
-   Int validation
-   R8 requirement
-5. `getValidatedStringInput()`
-   String validation
-   R8 requirement
-6. `handleViewOperations()`
-   View menu
-7. `runTests()`
-   Complete Test Suite
-   R10 requirement
-=======
-1. `main()` - Main program loop
-2. `displayMainMenu()` - Main menu
-3. `clearInputBuffer()` - Clear buffer
-4. `getValidatedIntInput()` - Int validation
- 
-5. `getValidatedStringInput()` - String validation
-  
-6. `handleViewOperations()` - View menu
-7. `runTests()` - Complete Test Suite
-   
->>>>>>> 4b0339be1b3d9fc9dc480b83c51cee7ca6f7ebbc
+- `main()`
+  Main program loop
+- `displayMainMenu()`
+  Main menu
+- `clearInputBuffer()`
+  Clear buffer
+- `getValidatedIntInput()`
+  Int validation
+  R8 requirement
+- `getValidatedStringInput()`
+  String validation
+  R8 requirement
+- `handleViewOperations()`
+  View menu
+- `runTests()`
+  Complete Test Suite
+  R10 requirement
 
 **HelpDesk View Functions (3 functions)**:
-8. `viewRequest()`
-   View single request
-9. `viewAllRequests()`
-   View all
-   BST inorder
-10. `viewAllAgents()`
-    View agents
-    LinkedList
+- `viewRequest()`
+  View single request
+- `viewAllRequests()`
+  View all
+  BST inorder
+- `viewAllAgents()`
+  View agents
+  LinkedList
 
 **main.cpp Menu Handlers (3 functions)**:
-11. `handleAgentManagement()`
-    Agent menu
-12. `handleSearchOperations()`
-    Search menu
-13. `handleRequestManagement()`
-    Request menu
+- `handleAgentManagement()`
+  Agent menu
+- `handleSearchOperations()`
+  Search menu
+- `handleRequestManagement()`
+  Request menu
 
 ---
 
@@ -350,7 +310,7 @@
 - All members implement their assigned functions only
 - Each function has clear ownership
 - No duplicate assignments
-- All PDF requirements (R1-R10) covered
+- All PDF requirements covered
 - Distribution is balanced across team
 
 ---
