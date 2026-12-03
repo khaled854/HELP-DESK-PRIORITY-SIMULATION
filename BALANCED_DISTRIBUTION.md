@@ -76,6 +76,7 @@
    Clear all
 
 **Queue - Part 2 (6 functions)**:
+<<<<<<< HEAD
 6. `~Queue()`
    Destructor
 7. `dequeue()`
@@ -88,6 +89,14 @@
     Clear all
 11. `getHighestPriority()`
     Find highest priority
+=======
+6. `~Queue()` - Destructor
+7. `dequeue()` - Remove highest priority
+8. `isFull()` - Check full
+9. `display()` - Display all
+10. `clear()` - Clear all
+11. `getHighestPriority()` - Find highest priority
+>>>>>>> 4b0339be1b3d9fc9dc480b83c51cee7ca6f7ebbc
 
 **HelpDesk Integration (2 functions)**:
 12. `processNextRequest()`
@@ -201,6 +210,7 @@
 ### 👤 Member 5: مريم علاء (Mariam Alaa) - 13 functions
 
 **HelpDesk Core & Integration (13 functions)**:
+<<<<<<< HEAD
 1. `HelpDesk()`
    Constructor
 2. `~HelpDesk()`
@@ -229,12 +239,30 @@
     Manual assignment
 13. `processEscalation()`
     Process escalation
+=======
+1. `HelpDesk()` - Constructor
+2. `~HelpDesk()` - Destructor
+3. `displayStatistics()` - System stats
+4. `getCurrentTimestamp()` - Get time
+5. `getNextRequestId()` - Generate ID
+6. `sortRequestsByPriority()` - Sorting Algorithm
+   
+7. `linearSearchAgent()` - Linear Search
+  
+8. `addAgent()` - Insert to LinkedList
+9. `removeAgent()` - Delete from LinkedList
+10. `viewPendingRequests()` - Display Queue
+11. `searchRequestById()` - BST search
+12. `assignAgentToRequest()` - Manual assignment
+13. `processEscalation()` - Process escalation
+>>>>>>> 4b0339be1b3d9fc9dc480b83c51cee7ca6f7ebbc
 
 ---
 
 ### 👤 Member 6: نور وائل (Nour Wael) - 13 functions
 
 **Main Menu System (7 functions)**:
+<<<<<<< HEAD
 1. `main()`
    Main program loop
 2. `displayMainMenu()`
@@ -252,6 +280,18 @@
 7. `runTests()`
    Complete Test Suite
    R10 requirement
+=======
+1. `main()` - Main program loop
+2. `displayMainMenu()` - Main menu
+3. `clearInputBuffer()` - Clear buffer
+4. `getValidatedIntInput()` - Int validation
+ 
+5. `getValidatedStringInput()` - String validation
+  
+6. `handleViewOperations()` - View menu
+7. `runTests()` - Complete Test Suite
+   
+>>>>>>> 4b0339be1b3d9fc9dc480b83c51cee7ca6f7ebbc
 
 **HelpDesk View Functions (3 functions)**:
 8. `viewRequest()`
