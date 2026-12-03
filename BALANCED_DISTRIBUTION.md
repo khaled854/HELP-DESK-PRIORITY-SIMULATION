@@ -1,9 +1,9 @@
 # Team Distribution - Function Assignments
 ## CS212 Help Desk Priority Simulation - Project #89
 
-**Total Functions**: 87  
+**Total Functions**: 89  
 **Team Size**: 6 Members  
-**Average**: 14.5 functions per member
+**Average**: 14.8 functions per member
 
 ---
 
@@ -11,14 +11,14 @@
 
 | Member | Functions | Assignment |
 |--------|-----------|------------|
-| عمر محمد | 14 | Stack(1-5), Queue(1-5), HelpDesk(3), main(1) |
-| خالد طه | 14 | Stack(6-10), Queue(6-11), HelpDesk(2), main(1) |
+| عمر محمد | 14 | Stack(1-5), Queue(1-5), HelpDesk Integration(3) |
+| خالد طه | 14 | Stack(6-10), Queue(6-11), HelpDesk Integration(2) |
 | نور محمد | 21 | LinkedList(14), BST(7) |
 | هبه رجب | 14 | BST Traversals(6), BST Delete(8) |
 | مريم علاء | 13 | HelpDesk Core & Integration(13) |
-| نور وائل | 11 | Main Menu(7), HelpDesk Views(3), main(1) |
+| نور وائل | 13 | Main Menu(7), HelpDesk Views(3), Menu Handlers(3) |
 
-**Total**: 14 + 14 + 21 + 14 + 13 + 11 = **87 functions**
+**Total**: 14 + 14 + 21 + 14 + 13 + 13 = **89 functions**
 
 ---
 
@@ -45,8 +45,9 @@
 12. `escalateRequest()` - Push to Stack
 13. `viewEscalations()` - Display Stack
 
-**main.cpp (1 function)**:
-14. `handleRequestManagement()` - Request menu
+---
+
+**Note**: Member 1 focuses on Stack/Queue basics and HelpDesk integration. No main.cpp menu handlers.
 
 ---
 
@@ -71,8 +72,9 @@
 12. `processNextRequest()` - Process from queue
 13. `resolveRequest()` - Resolve request
 
-**main.cpp (1 function)**:
-14. `handleSearchOperations()` - Search menu
+---
+
+**Note**: Member 2 focuses on advanced Stack/Queue operations and processing. No main.cpp menu handlers.
 
 ---
 
@@ -146,7 +148,7 @@
 
 ---
 
-### 👤 Member 6: نور وائل (Nour Wael) - 11 functions
+### 👤 Member 6: نور وائل (Nour Wael) - 13 functions
 
 **Main Menu System (7 functions)**:
 1. `main()` - Main program loop
@@ -162,8 +164,10 @@
 9. `viewAllRequests()` - View all (BST inorder)
 10. `viewAllAgents()` - View agents (LinkedList)
 
-**main.cpp (1 function)**:
+**main.cpp Menu Handlers (3 functions)**:
 11. `handleAgentManagement()` - Agent menu
+12. `handleSearchOperations()` - Search menu
+13. `handleRequestManagement()` - Request menu
 
 ---
 
@@ -193,9 +197,9 @@
 | LinkedList | 14 | نور محمد(14) |
 | BST | 21 | نور محمد(7) + هبه(14) |
 | HelpDesk | 21 | عمر(3) + خالد(2) + مريم(13) + نور وائل(3) |
-| main.cpp | 10 | عمر(1) + خالد(1) + نور وائل(8) |
+| main.cpp | 10 | نور وائل(10) |
 
-**Total**: 87 functions
+**Total**: 89 functions
 
 ---
 
