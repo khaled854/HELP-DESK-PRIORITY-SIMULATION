@@ -60,7 +60,6 @@
 **Queue - Part 2 (6 functions)**:
 6. `~Queue()` - Destructor
 7. `dequeue()` - Remove highest priority
-   - ⚠️ الأصعب في Queue
 8. `isFull()` - Check full
 9. `display()` - Display all
 10. `clear()` - Clear all
@@ -147,9 +146,9 @@
 4. `getCurrentTimestamp()` - Get time
 5. `getNextRequestId()` - Generate ID
 6. `sortRequestsByPriority()` - Sorting Algorithm
-   - ⚠️ R6 requirement
+   
 7. `linearSearchAgent()` - Linear Search
-   - ⚠️ R6 requirement
+  
 8. `addAgent()` - Insert to LinkedList
 9. `removeAgent()` - Delete from LinkedList
 10. `viewPendingRequests()` - Display Queue
@@ -166,12 +165,12 @@
 2. `displayMainMenu()` - Main menu
 3. `clearInputBuffer()` - Clear buffer
 4. `getValidatedIntInput()` - Int validation
-   - ⚠️ R8 requirement
+ 
 5. `getValidatedStringInput()` - String validation
-   - ⚠️ R8 requirement
+  
 6. `handleViewOperations()` - View menu
 7. `runTests()` - Complete Test Suite
-   - ⚠️ R10 requirement
+   
 
 **HelpDesk View Functions (3 functions)**:
 8. `viewRequest()` - View single request
