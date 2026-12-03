@@ -1,227 +1,230 @@
-# Help Desk Priority Simulation
-## CS212 - Data Structures Project
+# Help Desk Priority Simulation System
+## CS212 Data Structures - Project #89
 
-**Project ID:** 89  
-**Team Members:** 6 students  
-**Semester:** Fall 2026-2027  
-**Status:** ✅ **SKELETON COMPLETE - READY FOR IMPLEMENTATION**
+A comprehensive help desk ticketing system implementing core data structures (Stack, Queue, LinkedList, BST) in manual C++ without STL containers.
 
 ---
 
-## 🚀 PROJECT STATUS
+## 📋 Project Overview
 
-**✅ Skeleton Status**: Complete and compiles successfully  
-**✅ Distribution**: Fair and balanced across all 6 members  
-**✅ Testing**: Shared by ALL members (no one overloaded)  
-**📋 Implementation**: Empty function bodies with TODO placeholders  
-**🎯 Next Step**: Team members begin implementing their assigned functions
-
----
-
-## Team Members
-
-1. **عمر محمد (Omar Mohamed)** - Team Member 1
-2. **خالد طه (Khaled Taha)** - Team Member 2  
-3. **نور محمد (Nour Mohamed)** - Team Member 3
-4. **هبه رجب (Heba Ragab)** - Team Member 4
-5. **مريم علاء (Mariam Alaa)** - Team Member 5
-6. **نور وائل (Nour Wael)** - Team Member 6
+**Course**: CS212 - Data Structures  
+**Project Number**: #89  
+**Team Size**: 6 Members  
+**Total Functions**: 87  
 
 ---
 
-## Project Description
+## 👥 Team Distribution
 
-Help-Desk Priority Simulation system that manages IT support tickets using multiple data structures:
+| Member | Functions | Responsibility |
+|--------|-----------|----------------|
+| عمر محمد | 13 | Stack Basics, Queue Basics, HelpDesk Integration |
+| خالد طه | 13 | Stack Advanced, Queue Advanced, Processing |
+| نور محمد | 21 | LinkedList (Complete), BST (Basic Operations) |
+| هبه رجب | 14 | BST Traversals & Delete Operations |
+| مريم علاء | 13 | HelpDesk Core, Search/Sort Algorithms |
+| نور وائل | 13 | Main Menu, Validation, Testing, View Functions |
 
-- **Stack**: Recent escalations (LIFO)
-- **Queue**: Priority service requests (FIFO by urgency)
-- **Linked List**: Agent records
-- **BST**: Request lookup by ID
+**See [BALANCED_DISTRIBUTION.md](BALANCED_DISTRIBUTION.md) for detailed function assignments.**
 
 ---
 
-## 📂 Project Structure
+## 🏗️ System Architecture
+
+### Core Data Structures
+
+#### **Stack** (10 functions)
+- Manages escalated tickets (LIFO)
+- Constructor, Destructor, push, pop, peek
+- isEmpty, isFull, size, display, clear
+
+#### **Queue** (11 functions)
+- Priority-based request handling
+- Constructor, Destructor, enqueue, dequeue
+- front, isEmpty, isFull, size, display, clear, getHighestPriority
+
+#### **Linked List** (14 functions)
+- Agent management system
+- Full CRUD operations (Create, Read, Update, Delete)
+- Agent assignment and availability tracking
+
+#### **Binary Search Tree** (21 functions)
+- Request storage and retrieval (sorted by ID)
+- Insert, Search, Delete operations
+- Inorder & Preorder traversals
+- Status updates and time tracking
+
+#### **HelpDesk** (21 functions)
+- Core system integration
+- Request lifecycle management
+- Agent-request assignment
+- Statistics and reporting
+
+#### **Main Menu** (10 functions)
+- User interface and navigation
+- Input validation (R8 requirement)
+- Complete test suite (R10 requirement)
+- Menu handlers for all operations
+
+---
+
+## 📦 Project Structure
 
 ```
 HELP-DESK-PRIORITY-SIMULATION/
-├── README.md
 ├── Source_Code/
-│   ├── main.cpp                (Menu + UI + Validation)
-│   ├── Stack.h / Stack.cpp     (Escalation stack)
-│   ├── Queue.h / Queue.cpp     (Priority queue)
-│   ├── LinkedList.h / LinkedList.cpp  (Agent management)
-│   ├── BST.h / BST.cpp         (Request lookup tree)
-│   └── HelpDesk.h / HelpDesk.cpp      (Integration layer)
-├── Documentation/
-│   ├── START_HERE.md           (👈 READ THIS FIRST!)
-│   ├── NEW_FAIR_DISTRIBUTION.md (Complete task allocation)
-│   ├── FUNCTION_OWNERSHIP_TABLE.md (Detailed function ownership)
-│   ├── PROJECT_AUDIT.md
-│   └── INTERFACE_CONTRACT.md
+│   ├── main.cpp           # Main program & menu system
+│   ├── Stack.h/.cpp       # Stack implementation
+│   ├── Queue.h/.cpp       # Queue implementation
+│   ├── LinkedList.h/.cpp  # Agent management
+│   ├── BST.h/.cpp         # Request storage
+│   └── HelpDesk.h/.cpp    # Core system
 ├── Report/
-│   └── REPORT_TEMPLATE.md
+│   └── REPORT_TEMPLATE.md # Project documentation
 ├── Screenshots/
-└── Tests/
-    └── test_cases.txt
+│   └── README.md          # Screenshot guidelines
+├── Tests/
+│   └── test_cases.txt     # Test scenarios
+├── BALANCED_DISTRIBUTION.md  # Detailed function assignments
+├── README.md              # This file
+└── Submission_Template.txt   # Submission format
 ```
 
 ---
 
-## 🎯 Fair Task Distribution (FINAL)
+## ✅ PDF Requirements Coverage (R1-R10)
 
-**Total Functions**: 87 functions  
-**Average per member**: 14.5 functions  
-**Based on**: PDF Requirements (R1-R10)
-
-### Quick Overview
-
-| Member | Functions | Assignment | Status |
-|--------|-----------|------------|--------|
-| **عمر محمد** | 14 | Stack(1-5) + Queue(1-5) + HelpDesk(3) + main(1) | 🔨 Ready |
-| **خالد طه** | 14 | Stack(6-10) + Queue(6-11) + HelpDesk(2) + main(1) | ✅ Complete |
-| **نور محمد** | 21 | LinkedList(14) + BST(7) | ✅ Complete |
-| **هبه رجب** | 14 | BST Traversals(6) + BST Delete(8) | 🔨 Ready |
-| **مريم علاء** | 13 | HelpDesk Core & Integration(13) | ✅ Complete |
-| **نور وائل** | 11 | Main Menu(7) + HelpDesk Views(3) + main(1) | 🔨 Ready |
-
-**📖 For complete details, see:** `BALANCED_DISTRIBUTION.md`
+| Code | Requirement | Status | Implementation |
+|------|-------------|--------|----------------|
+| **R1** | Manual C++ (No STL) | ✅ | Custom Stack, Queue, LinkedList, BST |
+| **R2** | Stack Operations | ✅ | push, pop, peek, isEmpty, size |
+| **R3** | Queue Operations | ✅ | enqueue, dequeue, front, priority handling |
+| **R4** | Linked List | ✅ | Agent CRUD, assignment tracking |
+| **R5** | Binary Search Tree | ✅ | Insert, delete, search, traversals |
+| **R6** | Search & Sort | ✅ | sortRequestsByPriority, linearSearchAgent |
+| **R7** | Menu System | ✅ | Complete navigation & operations |
+| **R8** | Input Validation | ✅ | getValidatedIntInput, getValidatedStringInput |
+| **R9** | Integration | ✅ | End-to-end workflow across all structures |
+| **R10** | Testing | ✅ | runTests() with comprehensive test suite |
 
 ---
 
-## 🆕 Distribution Summary
+## 🚀 Compilation & Execution
 
-**Current Status:**
-- ✅ **3 members complete** (Khaled, Nour Mohamed, Mariam) - 48/87 functions (55%)
-- 🔨 **3 members ready** (Omar, Heba, Nour Wael) - 39/87 functions (45%)
+### Compile
+```bash
+g++ -std=c++11 -o HelpDesk.exe main.cpp Stack.cpp Queue.cpp LinkedList.cpp BST.cpp HelpDesk.cpp
+```
 
-**Key Points:**
-- All PDF requirements (R1-R10) covered
+### Run
+```bash
+./HelpDesk.exe
+```
+
+### Test
+Run the built-in test suite from the main menu (Option 10).
+
+---
+
+## 📊 Key Features
+
+### Request Management
+- Create, view, update, and resolve requests
+- Priority-based processing (1=Low, 5=Critical)
+- Automatic ID generation and timestamp tracking
+- BST storage for O(log n) search performance
+
+### Agent Management
+- Add, update, delete, and search agents
+- Availability tracking (Available/Busy/Offline)
+- Request assignment and workload monitoring
+- LinkedList implementation for flexible agent roster
+
+### Escalation System
+- Stack-based escalation handling (LIFO)
+- Push critical requests to escalation stack
+- Pop and process escalations
+- View all escalated requests
+
+### Queue Processing
+- Priority-based dequeue (highest priority first)
+- Display pending requests
+- Get highest priority request
+- Clear queue operations
+
+### Search & Sort Algorithms
+- **Sorting**: sortRequestsByPriority() - Custom sort algorithm (R6)
+- **Linear Search**: linearSearchAgent() - Sequential agent search (R6)
+- **Binary Search**: BST search operations for O(log n) lookup
+
+### Testing Framework
+- Comprehensive test suite covering all structures
+- Automated validation of core operations
+- Edge case handling (empty structures, full capacity)
+- Integration testing across modules
+
+---
+
+## 📝 Function Distribution Summary
+
+**Total: 87 Functions**
+
+- **Stack**: 10 functions (عمر: 5, خالد: 5)
+- **Queue**: 11 functions (عمر: 5, خالد: 6)
+- **LinkedList**: 14 functions (نور محمد: 14)
+- **BST**: 21 functions (نور محمد: 7, هبه: 14)
+- **HelpDesk**: 21 functions (عمر: 3, خالد: 2, مريم: 13, نور وائل: 3)
+- **main.cpp**: 10 functions (نور وائل: 10)
+
+---
+
+## 🔧 Technical Specifications
+
+- **Language**: C++11 or higher
+- **Containers**: Manual implementation (No STL)
+- **Memory Management**: Dynamic allocation with proper cleanup
+- **Compilation**: Standard g++ compiler
+- **Platform**: Cross-platform (Windows/Linux/Mac)
+
+---
+
+## 📚 Documentation
+
+- **Detailed Distribution**: See [BALANCED_DISTRIBUTION.md](BALANCED_DISTRIBUTION.md)
+- **Report Template**: See [Report/REPORT_TEMPLATE.md](Report/REPORT_TEMPLATE.md)
+- **Test Cases**: See [Tests/test_cases.txt](Tests/test_cases.txt)
+- **Submission Format**: See [Submission_Template.txt](Submission_Template.txt)
+
+---
+
+## 👨‍💻 Development Team
+
+1. **عمر محمد** - Stack/Queue Basics & Integration
+2. **خالد طه** - Stack/Queue Advanced & Processing
+3. **نور محمد** - LinkedList & BST Basics
+4. **هبه رجب** - BST Traversals & Delete Operations
+5. **مريم علاء** - HelpDesk Core & Algorithms
+6. **نور وائل** - UI/Menu, Validation & Testing
+
+---
+
+## 📅 Project Status
+
+**Last Updated**: December 3, 2026  
+**Status**: Distribution Finalized - Ready for Implementation  
+**Total Functions**: 87  
+**PDF Requirements**: All R1-R10 Covered ✅
+
+---
+
+## 📞 Notes
+
+- All members implement **only** their assigned functions
 - No duplicate assignments
-- Each member has clear TODO comments in their functions
-- Compilation command documented
-- Work folders created for completed members
+- Each function has clear ownership
+- Complete coverage of PDF requirements R1-R10
+- Balanced distribution across team members
 
 ---
 
-## How to Compile and Run
-
-### Windows (MinGW/g++)
-```bash
-cd Source_Code
-g++ -std=c++11 -o HelpDesk main.cpp Stack.cpp Queue.cpp LinkedList.cpp BST.cpp HelpDesk.cpp
-HelpDesk.exe
-```
-
-### Linux/Mac
-```bash
-cd Source_Code
-g++ -std=c++11 -o HelpDesk main.cpp Stack.cpp Queue.cpp LinkedList.cpp BST.cpp HelpDesk.cpp
-./HelpDesk
-```
-
-**Note**: Currently, all functions have empty bodies (skeleton only). Executable will run but functions need implementation.
-
----
-
-## Required Features
-
-1. ✅ Stack for escalations (10 functions)
-2. ✅ Queue for priority requests (11 functions)
-3. ✅ Linked List for agents (14 functions)
-4. ✅ BST for request lookup (21 functions - 8 private + 13 public)
-5. ✅ HelpDesk integration (21 functions)
-6. ✅ Menu system (10 functions in main.cpp)
-7. ✅ Searching/Sorting algorithm (Mariam)
-8. ✅ Input validation (Nour Wael)
-9. ✅ Error handling (All members)
-
-**All PDF requirements (R1-R10) are covered!**
-
----
-
-## 📋 Implementation Status
-
-### ✅ Complete (Skeleton):
-- All header files (.h)
-- All class declarations
-- All function signatures
-- All data structures defined
-- Compiles successfully
-
-### 🔨 To Be Implemented:
-- Function bodies (each member implements their assigned functions)
-- Algorithms (sorting + searching)
-- Testing (shared by all 6 members)
-
----
-
-## Git Workflow
-
-1. Clone the repository:
-```bash
-git clone https://github.com/khaled854/HELP-DESK-PRIORITY-SIMULATION.git
-```
-
-2. Create your branch:
-```bash
-git checkout -b your-name
-```
-
-3. **IMPORTANT**: Only edit your assigned functions (see FUNCTION_OWNERSHIP_TABLE.md)
-
-4. Commit and push:
-```bash
-git add .
-git commit -m "Implemented [your functions]"
-git push origin your-name
-```
-
-5. Create Pull Request on GitHub
-
----
-
-## Important Notes
-
-- ✅ **Skeleton is complete** - all functions declared
-- 🔨 **Function bodies are empty** - marked with TODO placeholders
-- 📖 **Read Documentation/START_HERE.md** before coding
-- 👥 **Testing is SHARED** - everyone implements AND tests
-- ⚠️ **Do NOT modify** files assigned to other members
-- 📝 **Follow** the FUNCTION_OWNERSHIP_TABLE.md
-- ✅ **Compile before committing** to verify no errors
-
----
-
-## Project Deadline
-
-As announced on eLearning
-
----
-
-## Documentation
-
-**Start Here**:
-1. Read `Documentation/START_HERE.md` (project overview)
-2. Read `Documentation/NEW_FAIR_DISTRIBUTION.md` (your assignments)
-3. Read `Documentation/FUNCTION_OWNERSHIP_TABLE.md` (detailed function list)
-4. Read `Documentation/INTERFACE_CONTRACT.md` (function signatures)
-5. Begin implementing YOUR assigned functions
-
-**All documentation updated with new fair distribution!**
-
----
-
-## License
-
-Academic Project - MISR University for Science & Technology
-
----
-
-## Contact
-
-For questions about task distribution or collaboration:
-- Check Documentation/ folder first
-- Contact team coordinator (Mariam Alaa for integration questions)
-- Use GitHub Issues for bugs
-
-**Ready to code! 💪**
+**Repository**: https://github.com/khaled854/HELP-DESK-PRIORITY-SIMULATION

@@ -1,9 +1,9 @@
 # Team Distribution - Function Assignments
 ## CS212 Help Desk Priority Simulation - Project #89
 
-**Total Functions**: 89  
+**Total Functions**: 87  
 **Team Size**: 6 Members  
-**Average**: 14.8 functions per member
+**Average**: 14.5 functions per member
 
 ---
 
@@ -11,20 +11,20 @@
 
 | Member | Functions | Assignment |
 |--------|-----------|------------|
-| عمر محمد | 14 | Stack(1-5), Queue(1-5), HelpDesk Integration(3) |
-| خالد طه | 14 | Stack(6-10), Queue(6-11), HelpDesk Integration(2) |
+| عمر محمد | 13 | Stack(5), Queue(5), HelpDesk Integration(3) |
+| خالد طه | 13 | Stack(5), Queue(6), HelpDesk Integration(2) |
 | نور محمد | 21 | LinkedList(14), BST(7) |
 | هبه رجب | 14 | BST Traversals(6), BST Delete(8) |
 | مريم علاء | 13 | HelpDesk Core & Integration(13) |
 | نور وائل | 13 | Main Menu(7), HelpDesk Views(3), Menu Handlers(3) |
 
-**Total**: 14 + 14 + 21 + 14 + 13 + 13 = **89 functions**
+**Total**: 13 + 13 + 21 + 14 + 13 + 13 = **87 functions**
 
 ---
 
 ## Detailed Assignments
 
-### 👤 Member 1: عمر محمد (Omar Mohamed) - 14 functions
+### 👤 Member 1: عمر محمد (Omar Mohamed) - 13 functions
 
 **Stack - Part 1 (5 functions)**:
 1. `Stack()` - Constructor
@@ -47,11 +47,7 @@
 
 ---
 
-**Note**: Member 1 focuses on Stack/Queue basics and HelpDesk integration. No main.cpp menu handlers.
-
----
-
-### 👤 Member 2: خالد طه (Khaled Taha) - 14 functions
+### 👤 Member 2: خالد طه (Khaled Taha) - 13 functions
 
 **Stack - Part 2 (5 functions)**:
 1. `~Stack()` - Destructor
@@ -62,7 +58,7 @@
 
 **Queue - Part 2 (6 functions)**:
 6. `~Queue()` - Destructor
-7. `dequeue()` - Remove highest priority
+7. `dequeue()` - Remove highest priority ⚠️ (الأصعب في Queue)
 8. `isFull()` - Check full
 9. `display()` - Display all
 10. `clear()` - Clear all
@@ -71,10 +67,6 @@
 **HelpDesk Integration (2 functions)**:
 12. `processNextRequest()` - Process from queue
 13. `resolveRequest()` - Resolve request
-
----
-
-**Note**: Member 2 focuses on advanced Stack/Queue operations and processing. No main.cpp menu handlers.
 
 ---
 
@@ -137,8 +129,8 @@
 3. `displayStatistics()` - System stats
 4. `getCurrentTimestamp()` - Get time
 5. `getNextRequestId()` - Generate ID
-6. `sortRequestsByPriority()` - Sorting Algorithm (R6)
-7. `linearSearchAgent()` - Linear Search (R6)
+6. `sortRequestsByPriority()` - Sorting Algorithm ⚠️ (R6 requirement)
+7. `linearSearchAgent()` - Linear Search ⚠️ (R6 requirement)
 8. `addAgent()` - Insert to LinkedList
 9. `removeAgent()` - Delete from LinkedList
 10. `viewPendingRequests()` - Display Queue
@@ -154,10 +146,10 @@
 1. `main()` - Main program loop
 2. `displayMainMenu()` - Main menu
 3. `clearInputBuffer()` - Clear buffer
-4. `getValidatedIntInput()` - Int validation (R8)
-5. `getValidatedStringInput()` - String validation (R8)
+4. `getValidatedIntInput()` - Int validation ⚠️ (R8 requirement)
+5. `getValidatedStringInput()` - String validation ⚠️ (R8 requirement)
 6. `handleViewOperations()` - View menu
-7. `runTests()` - Complete Test Suite (R10)
+7. `runTests()` - Complete Test Suite ⚠️ (R10 requirement)
 
 **HelpDesk View Functions (3 functions)**:
 8. `viewRequest()` - View single request
@@ -199,7 +191,7 @@
 | HelpDesk | 21 | عمر(3) + خالد(2) + مريم(13) + نور وائل(3) |
 | main.cpp | 10 | نور وائل(10) |
 
-**Total**: 89 functions
+**Total**: 87 functions
 
 ---
 
@@ -208,10 +200,10 @@
 - All members implement their assigned functions only
 - Each function has clear ownership
 - No duplicate assignments
-- All PDF requirements covered
+- All PDF requirements (R1-R10) covered
 - Distribution is balanced across team
 
 ---
 
 **Last Updated**: December 3, 2026  
-**Status**: Distribution Finalized
+**Status**: Final Distribution - 87 Functions Total
