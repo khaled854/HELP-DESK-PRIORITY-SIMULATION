@@ -20,8 +20,8 @@ A comprehensive help desk ticketing system implementing core data structures (St
 |--------|-----------|----------------|
 | عمر محمد | 13 | Stack Basics, Queue Basics, HelpDesk Integration |
 | خالد طه | 13 | Stack Advanced, Queue Advanced, Processing |
-| نور محمد | 21 | LinkedList (Complete), BST (Basic Operations) |
-| هبه رجب | 14 | BST Traversals & Delete Operations |
+| نور محمد | 14 | LinkedList Complete |
+| هبه رجب | 21 | BST Complete All Operations |
 | مريم علاء | 13 | HelpDesk Core, Search/Sort Algorithms |
 | نور وائل | 13 | Main Menu, Validation, Testing, View Functions |
 
@@ -172,7 +172,7 @@ Run the built-in test suite from the main menu (Option 10).
 - **Stack**: 10 functions (عمر: 5, خالد: 5)
 - **Queue**: 11 functions (عمر: 5, خالد: 6)
 - **LinkedList**: 14 functions (نور محمد: 14)
-- **BST**: 21 functions (نور محمد: 7, هبه: 14)
+- **BST**: 21 functions (هبه: 21)
 - **HelpDesk**: 21 functions (عمر: 3, خالد: 2, مريم: 13, نور وائل: 3)
 - **main.cpp**: 10 functions (نور وائل: 10)
 
@@ -201,8 +201,8 @@ Run the built-in test suite from the main menu (Option 10).
 
 1. **عمر محمد** - Stack/Queue Basics & Integration
 2. **خالد طه** - Stack/Queue Advanced & Processing
-3. **نور محمد** - LinkedList & BST Basics
-4. **هبه رجب** - BST Traversals & Delete Operations
+3. **نور محمد** - LinkedList Complete
+4. **هبه رجب** - BST Complete (All Operations)
 5. **مريم علاء** - HelpDesk Core & Algorithms
 6. **نور وائل** - UI/Menu, Validation & Testing
 

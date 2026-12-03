@@ -13,12 +13,12 @@
 |--------|-----------|------------|
 | عمر محمد | 13 | Stack 5, Queue 5, HelpDesk Integration 3 |
 | خالد طه | 13 | Stack 5, Queue 6, HelpDesk Integration 2 |
-| نور محمد | 21 | LinkedList 14, BST 7 |
-| هبه رجب | 14 | BST Traversals 6, BST Delete 8 |
+| نور محمد | 14 | LinkedList 14 |
+| هبه رجب | 21 | BST Complete 21 |
 | مريم علاء | 13 | HelpDesk Core Integration 13 |
 | نور وائل | 13 | Main Menu 7, HelpDesk Views 3, Menu Handlers 3 |
 
-**Total**: 13 + 13 + 21 + 14 + 13 + 13 = **87 functions**
+**Total**: 13 + 13 + 14 + 21 + 13 + 13 = **87 functions**
 
 ---
 
@@ -97,7 +97,7 @@
 
 ---
 
-### 👤 Member 3: نور محمد (Nour Mohamed) - 21 functions
+### 👤 Member 3: نور محمد (Nour Mohamed) - 14 functions
 
 **LinkedList - Complete (14 functions)**:
 - `LinkedList()`
@@ -129,6 +129,10 @@
 - `clear()`
   Clear all agents
 
+---
+
+### 👤 Member 4: هبه رجب (Heba Ragab) - 21 functions
+
 **BST - Basic Operations (7 functions)**:
 - `BST()`
   Constructor
@@ -148,10 +152,6 @@
   Check empty
 - `getCount()`
   Get count
-
----
-
-### 👤 Member 4: هبه رجب (Heba Ragab) - 14 functions
 
 **BST - Traversals & Updates (6 functions)**:
 - `inorderTraversal()`
@@ -281,7 +281,7 @@
 | R2 | Stack | عمر + خالد | push, pop, peek, isEmpty, size |
 | R3 | Queue | عمر + خالد | enqueue, dequeue, front, isEmpty, size |
 | R4 | Linked List | نور محمد | insert, delete, search, traversal |
-| R5 | BST | نور محمد + هبه | insert, delete, search, inorder, preorder |
+| R5 | BST | هبه | insert, delete, search, inorder, preorder |
 | R6 | Search Sort | مريم | sortRequestsByPriority, linearSearchAgent |
 | R7 | Menu | نور وائل | displayMainMenu, handleOperations |
 | R8 | Validation | نور وائل | getValidatedIntInput, getValidatedStringInput |
@@ -297,7 +297,7 @@
 | Stack | 10 | عمر 5 + خالد 5 |
 | Queue | 11 | عمر 5 + خالد 6 |
 | LinkedList | 14 | نور محمد 14 |
-| BST | 21 | نور محمد 7 + هبه 14 |
+| BST | 21 | هبه 21 |
 | HelpDesk | 21 | عمر 3 + خالد 2 + مريم 13 + نور وائل 3 |
 | main.cpp | 10 | نور وائل 10 |
 

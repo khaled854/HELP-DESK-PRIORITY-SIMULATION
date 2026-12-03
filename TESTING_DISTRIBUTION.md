@@ -12,13 +12,13 @@
 | Tester | Tests Code Of | Components to Test | Test Count |
 |--------|---------------|-------------------|------------|
 | عمر محمد | خالد طه | Stack Part 2, Queue Part 2, HelpDesk Integration | 13 tests |
-| خالد طه | نور محمد | LinkedList, BST Basic Operations | 21 tests |
-| نور محمد | هبه رجب | BST Traversals, BST Delete Operations | 14 tests |
+| خالد طه | نور محمد | LinkedList Complete | 14 tests |
+| نور محمد | هبه رجب | BST Complete All Operations | 21 tests |
 | هبه رجب | مريم علاء | HelpDesk Core & Integration | 13 tests |
 | مريم علاء | نور وائل | Main Menu, HelpDesk Views, Menu Handlers | 13 tests |
 | نور وائل | عمر محمد | Stack Part 1, Queue Part 1, HelpDesk Integration | 13 tests |
 
-**Total**: 13 + 21 + 14 + 13 + 13 + 13 = **87 tests**
+**Total**: 13 + 14 + 21 + 13 + 13 + 13 = **87 tests**
 
 ---
 
@@ -92,6 +92,10 @@
 - Test `clear()` function
   Verify complete clearing
 
+---
+
+### 🧪 Tester 3: نور محمد → Tests هبه رجب's Code
+
 **Test BST - Basic Operations (7 tests)**:
 - Test `BST()` constructor
   Verify initialization
@@ -107,10 +111,6 @@
   Verify empty detection
 - Test `getCount()` function
   Verify node count
-
----
-
-### 🧪 Tester 3: نور محمد → Tests هبه رجب's Code
 
 **Test BST - Traversals & Updates (6 tests)**:
 - Test `inorderTraversal()` function
@@ -293,9 +293,7 @@ If bugs are found:
 | Stack Part 2 | خالد | عمر | ⬜ Pending |
 | Queue Part 2 | خالد | عمر | ⬜ Pending |
 | LinkedList | نور محمد | خالد | ⬜ Pending |
-| BST Basic | نور محمد | خالد | ⬜ Pending |
-| BST Traversals | هبه | نور محمد | ⬜ Pending |
-| BST Delete | هبه | نور محمد | ⬜ Pending |
+| BST Complete | هبه | نور محمد | ⬜ Pending |
 | HelpDesk Core | مريم | هبه | ⬜ Pending |
 | Main Menu | نور وائل | مريم | ⬜ Pending |
 | HelpDesk Views | نور وائل | مريم | ⬜ Pending |
