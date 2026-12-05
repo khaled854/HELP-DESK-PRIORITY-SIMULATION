@@ -105,16 +105,9 @@ void HelpDesk::linearSearchAgent(string name) {
     // 4. O(n) complexity
 }
 
-// ========================================
-// SECTION: عمر محمد (Request Creation + Views)
-// ========================================
 
-/*
- * Function: createRequest
- * Owner: Omar Mohamed
- * Purpose: Create new service request
- * NOTE: Adds to BOTH Queue AND BST (integration!)
- */
+ // Owner: Omar Mohamed
+ 
 int HelpDesk::createRequest(string customerName, string issueType,
                              string description, int priority) {
     int id = getNextRequestId();
@@ -128,11 +121,9 @@ int HelpDesk::createRequest(string customerName, string issueType,
     
 }
 
-/*
- * Function: escalateRequest
- * Owner: Omar Mohamed
- * Purpose: Move request to escalation stack
- */
+
+ //Owner: Omar Mohamed
+ 
 bool HelpDesk::escalateRequest(int requestId, string agentName, string reason) {
       BSTNode* found = requestTree.search(requestId);
     if (found == nullptr) {
@@ -147,11 +138,9 @@ bool HelpDesk::escalateRequest(int requestId, string agentName, string reason) {
     return true;
 }
 
-/*
- * Function: viewEscalations
- * Owner: Omar Mohamed
- * Purpose: Display escalated requests
- */
+
+ // Owner: Omar Mohamed
+ 
 void HelpDesk::viewEscalations() {
       if (escalationStack.isEmpty()) {
         cout << "No escalated requests." << endl;
@@ -160,11 +149,9 @@ void HelpDesk::viewEscalations() {
     }
 }
 
-/*
- * Function: viewPendingRequests
- * Owner: Omar Mohamed
- * Purpose: Display pending requests in queue
- */
+
+ // Owner: Omar Mohamed
+ 
 void HelpDesk::viewPendingRequests() {
     // TODO: Implemented by Omar Mohamed
     // Call requestQueue.display()
