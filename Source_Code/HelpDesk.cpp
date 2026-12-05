@@ -171,7 +171,7 @@ void HelpDesk::viewPendingRequests() {
 }
 
 // ========================================
-// SECTION: خالد طه (Request Processing)
+// SECTION: Khaled Taha_200086386
 // ========================================
 
 /*
