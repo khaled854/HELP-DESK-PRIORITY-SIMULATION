@@ -1,13 +1,4 @@
-/*
- * CS212 - Data Structures Project
- * Help Desk Priority Simulation
- * 
- * File: Queue.cpp
- * Implementation: Priority Queue data structure
- * 
- * SKELETON VERSION - Function bodies are intentionally empty
- * Team members will implement their assigned functions
- */
+
 
 #include "Queue.h"
 
@@ -89,78 +80,92 @@ int Queue::size() {
 // ========================================
 
 /*
- * Destructor
  * Owner: Khaled Taha
- * Purpose: Clean up resources
  */
 Queue::~Queue() {
-    // TODO: Implemented by Khaled Taha
-    // Array-based: nothing to clean
+    frontIndex = -1;
+    rearIndex = -1;
+    count = 0;
 }
 
 /*
- * Function: dequeue
  * Owner: Khaled Taha
- * Purpose: Remove highest priority request
- * NOTE: This is the MOST COMPLEX queue function
  */
 ServiceRequest Queue::dequeue() {
-    // TODO: Implemented by Khaled Taha
-    // 1. Check if empty
-    // 2. Find highest priority using getHighestPriority()
-    // 3. Remove that request
-    // 4. Shift elements if needed
-    // 5. Update count
-    // 6. Return the request
     ServiceRequest empty;
     empty.requestId = -1;
-    return empty;  // Placeholder
+    
+    if (isEmpty()) {
+        cout << "Queue is empty! Cannot dequeue." << endl;
+        return empty;
+    }
+    
+    int highestIndex = getHighestPriority();
+    ServiceRequest removed = data[highestIndex];
+    
+    for (int i = highestIndex; i < count - 1; i++) {
+        data[i] = data[i + 1];
+    }
+    
+    count--;
+    rearIndex--;
+    
+    if (count == 0) {
+        frontIndex = -1;
+        rearIndex = -1;
+    }
+    
+    return removed;
 }
 
+
 /*
- * Function: isFull
  * Owner: Khaled Taha
- * Purpose: Check if full
  */
 bool Queue::isFull() {
-    // TODO: Implemented by Khaled Taha
-    // Return true if count == MAX_SIZE
-    return false;  // Placeholder
+    return (count == MAX_SIZE);
 }
 
+
 /*
- * Function: display
  * Owner: Khaled Taha
- * Purpose: Display all requests
  */
 void Queue::display() {
-    // TODO: Implemented by Khaled Taha
-    // 1. Check if empty
-    // 2. Print header
-    // 3. Loop through queue
-    // 4. Display each request with priority
-}
+    cout << "\n=== Priority Queue ===" << endl;
+    
+    if (isEmpty()) {
+        cout << "Queue is empty." << endl;
+        return;
+    }
 
 /*
- * Function: clear
  * Owner: Khaled Taha
- * Purpose: Clear all requests
  */
 void Queue::clear() {
-    // TODO: Implemented by Khaled Taha
-    // Reset frontIndex, rearIndex, count
+    frontIndex = -1;
+    rearIndex = -1;
+    count = 0;
+    cout << "Queue cleared successfully." << endl;
 }
 
 /*
- * Function: getHighestPriority
  * Owner: Khaled Taha
- * Purpose: Find index of highest priority request
- * NOTE: Helper for dequeue - complex priority logic
  */
 int Queue::getHighestPriority() {
-    // TODO: Implemented by Khaled Taha
-    // 1. Loop through queue
-    // 2. Find request with highest priority (4=Critical is highest)
-    // 3. Return its index
-    return -1;  // Placeholder
+    if (isEmpty()) {
+        return -1;
+    }
+    
+    int highestIndex = 0;
+    int highestPriority = data[0].priority;
+    
+    for (int i = 1; i < count; i++) {
+        if (data[i].priority > highestPriority) {
+            highestPriority = data[i].priority;
+            highestIndex = i;
+        }
+    }
+    
+    return highestIndex;
 }
+
