@@ -11,24 +11,14 @@
 
 #include "Stack.h"
 
-// ========================================
-// SECTION 1: عمر محمد (Functions 1-5)
-// ========================================
+//Owner: Omar Mohamed
 
-/*
- * Constructor
- * Owner: Omar Mohamed
- * Purpose: Initialize empty stack
- */
 Stack::Stack() {
     top = -1;
 }
 
-/*
- * Function: push
- * Owner: Omar Mohamed
- * Purpose: Add escalation to stack
- */
+//Owner: Omar Mohamed
+
 bool Stack::push(int requestId, string agentName, string reason, string timestamp, int priorityLevel) {
      if (isFull()) {
         return false;
@@ -48,11 +38,7 @@ bool Stack::push(int requestId, string agentName, string reason, string timestam
      
 }
 
-/*
- * Function: pop
- * Owner: Omar Mohamed
- * Purpose: Remove and return top escalation
- */
+//Owner: Omar Mohamed
 Escalation Stack::pop() {
       Escalation empty;
     empty.requestId = -1;
@@ -68,11 +54,7 @@ Escalation Stack::pop() {
     
 }
 
-/*
- * Function: peek
- * Owner: Omar Mohamed
- * Purpose: View top without removing
- */
+//Owner: Omar Mohamed
 Escalation Stack::peek() {
       Escalation empty;
     empty.requestId = -1;
@@ -84,11 +66,7 @@ Escalation Stack::peek() {
     return data[top];
 }
 
-/*
- * Function: isEmpty
- * Owner: Omar Mohamed
- * Purpose: Check if stack is empty
- */
+//Owner: Omar Mohamed
 bool Stack::isEmpty() {
      if (top == -1) {
         return true;
