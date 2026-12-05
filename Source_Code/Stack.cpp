@@ -98,60 +98,60 @@ bool Stack::isEmpty() {
 }
 
 // ========================================
-// SECTION 2: خالد طه (Functions 6-10)
+// SECTION 2: Khaled Taha_200086386
 // ========================================
 
 /*
- * Destructor
  * Owner: Khaled Taha
- * Purpose: Clean up resources
  */
 Stack::~Stack() {
-    // TODO: Implemented by Khaled Taha
-    // Array-based: nothing to clean
+    top = -1;
 }
 
 /*
- * Function: isFull
  * Owner: Khaled Taha
- * Purpose: Check if stack is full
  */
 bool Stack::isFull() {
-    // TODO: Implemented by Khaled Taha
-    // Return true if top == MAX_SIZE-1
-    return false;  // Placeholder
+    return (top == MAX_SIZE - 1);
 }
 
+
 /*
- * Function: size
  * Owner: Khaled Taha
- * Purpose: Get current size
  */
 int Stack::size() {
-    // TODO: Implemented by Khaled Taha
-    // Return top + 1
-    return 0;  // Placeholder
+    return (top + 1);
 }
 
 /*
- * Function: display
  * Owner: Khaled Taha
- * Purpose: Display all escalations
  */
 void Stack::display() {
-    // TODO: Implemented by Khaled Taha
-    // 1. Check if empty
-    // 2. Print header
-    // 3. Loop from top to 0
-    // 4. Display each escalation details
+    cout << "\n=== Escalations Stack ===" << endl;
+    
+    if (isEmpty()) {
+        cout << "No escalations in stack." << endl;
+        return;
+    }
+    
+    cout << "Total Escalations: " << (top + 1) << endl;
+    cout << "---" << endl;
+    
+    for (int i = top; i >= 0; i--) {
+        cout << "Position " << (top - i + 1) << ":" << endl;
+        cout << "  Request ID: " << data[i].requestId << endl;
+        cout << "  Agent: " << data[i].agentName << endl;
+        cout << "  Reason: " << data[i].reason << endl;
+        cout << "  Time: " << data[i].timestamp << endl;
+        cout << "  Priority: " << data[i].priorityLevel << endl;
+        cout << "---" << endl;
+    }
 }
 
 /*
- * Function: clear
  * Owner: Khaled Taha
- * Purpose: Clear all escalations
  */
 void Stack::clear() {
-    // TODO: Implemented by Khaled Taha
-    // Set top to -1
+    top = -1;
+    cout << "Stack cleared successfully." << endl;
 }
