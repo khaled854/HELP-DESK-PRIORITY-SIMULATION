@@ -175,36 +175,68 @@ void HelpDesk::viewPendingRequests() {
 // ========================================
 
 /*
- * Function: processNextRequest
  * Owner: Khaled Taha
- * Purpose: Dequeue and assign to agent
  */
 bool HelpDesk::processNextRequest() {
-    // TODO: Implemented by Khaled Taha
-    // 1. Check if queue empty
-    // 2. Dequeue highest priority request
-    // 3. Find available agent (agentList.findAvailableAgent)
-    // 4. Assign agent
-    // 5. Update status in BST
-    // 6. Return true if successful
-    return false;  // Placeholder
+    if (requestQueue.isEmpty()) {
+        cout << "\nNo pending requests to process." << endl;
+        return false;
+    }
+    
+    ServiceRequest request = requestQueue.dequeue();
+    
+    if (request.requestId == -1) {
+        return false;
+    }
+    
+    requestTree.updateStatus(request.requestId, "InProgress");
+    
+    cout << "\n========================================" << endl;
+    cout << " Processing Request " << request.requestId << endl;
+    cout << "========================================" << endl;
+    cout << "Customer: " << request.customerName << endl;
+    cout << "Issue: " << request.issueType << endl;
+    cout << "Priority: ";
+    for (int i = 0; i < request.priority; i++) {
+        cout << "★";
+    }
+    cout << " (" << request.priority << ")" << endl;
+    cout << "Description: " << request.description << endl;
+    cout << "Status: InProgress" << endl;
+    cout << "========================================" << endl;
+    
+    return true;
 }
-
 /*
- * Function: resolveRequest
  * Owner: Khaled Taha
- * Purpose: Mark request as resolved
  */
 bool HelpDesk::resolveRequest(int requestId) {
-    // TODO: Implemented by Khaled Taha
-    // 1. Search request in BST
-    // 2. If found, update status to "Resolved"
-    // 3. Set resolvedTime
-    // 4. Unassign from agent
-    // 5. Increment resolvedRequests
-    // 6. Return true if successful
-    return false;  // Placeholder
+    BSTNode* node = requestTree.search(requestId);
+    
+    if (node == NULL) {
+        cout << "\n Error: Request " << requestId << " not found!" << endl;
+        return false;
+    }
+    
+    requestTree.updateStatus(requestId, "Resolved");
+    
+    string currentTime = getCurrentTimestamp();
+    requestTree.updateResolvedTime(requestId, currentTime);
+    
+    resolvedRequests++;
+    
+    cout << "\n========================================" << endl;
+    cout << " Request " << requestId << " RESOLVED!" << endl;
+    cout << "========================================" << endl;
+    cout << "Customer: " << node->data.customerName << endl;
+    cout << "Issue: " << node->data.issueType << endl;
+    cout << "Resolved at: " << currentTime << endl;
+    cout << "Total Resolved: " << resolvedRequests << endl;
+    cout << "========================================" << endl;
+    
+    return true;
 }
+
 
 /*
  * Function: processEscalation
