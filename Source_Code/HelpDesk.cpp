@@ -14,15 +14,23 @@
 #include <ctime>
 #include <sstream>
 #include <iomanip>
+using namespace std;
 
+
+HelpDesk :: HelpDesk (){
+    nextRequestId = 1;
+    totalRequests = 0;
+    resolvedRequests = 0;
+    escalatedRequests = 0;
+
+}
 // ========================================
-// SECTION: مريم علاء (Coordinator + Helpers)
+// SECTION: Mariam alaa - 200066693
 // ========================================
 
 /*
- * Constructor
+
  * Owner: Mariam Alaa
- * Purpose: Initialize help desk system
  */
 HelpDesk::HelpDesk() {
     // TODO: Implemented by Mariam Alaa
