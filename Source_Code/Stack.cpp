@@ -1,13 +1,4 @@
-/*
- * CS212 - Data Structures Project
- * Help Desk Priority Simulation
- * 
- * File: Stack.cpp
- * Implementation: Stack data structure
- * 
- * SKELETON VERSION - Function bodies are intentionally empty
- * Team members will implement their assigned functions
- */
+
 
 #include "Stack.h"
 
