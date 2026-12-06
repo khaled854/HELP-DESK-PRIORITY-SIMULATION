@@ -1,204 +1,224 @@
-/*
- * CS212 - Data Structures Project
- * Help Desk Priority Simulation
- * 
- * File: LinkedList.cpp
- * Implementation: Linked List data structure
- * 
- * SKELETON VERSION - Function bodies are intentionally empty
- * Team members will implement their assigned functions
- */
 
 #include "LinkedList.h"
 
 // ========================================
-// SECTION 1: نور محمد (Functions 1-7)
+// SECTION 1: nour mohamed_200082524
 // ========================================
 
 /*
- * Constructor
  * Owner: Nour Mohamed
- * Purpose: Initialize empty list
  */
+#include "LinkedList.h"
+#include <iostream>
+#include <iomanip>
+using namespace std;
+	
+
 LinkedList::LinkedList() {
-    // TODO: Implemented by Nour Mohamed
-    // Initialize head to NULL, count to 0
+    head = NULL;
+    count = 0;
 }
 
-/*
- * Function: insertAgent
- * Owner: Nour Mohamed
- * Purpose: Add new agent to list
- */
-bool LinkedList::insertAgent(int agentId, string name, string specialization,
-                              string email, string phoneNumber) {
-    // TODO: Implemented by Nour Mohamed
-    // 1. Create new node
-    // 2. Fill agent data
-    // 3. Insert at appropriate position
-    // 4. Update count
-    // 5. Return true
-    return false;  // Placeholder
-}
-
-/*
- * Function: searchAgent
- * Owner: Nour Mohamed
- * Purpose: Find agent by ID
- */
-Node* LinkedList::searchAgent(int agentId) {
-    // TODO: Implemented by Nour Mohamed
-    // 1. Traverse list from head
-    // 2. Compare each agent's ID
-    // 3. Return node if found, NULL otherwise
-    return NULL;  // Placeholder
-}
-
-/*
- * Function: displayAgents
- * Owner: Nour Mohamed
- * Purpose: Display all agents
- */
-void LinkedList::displayAgents() {
-    // TODO: Implemented by Nour Mohamed
-    // 1. Check if empty
-    // 2. Print header
-    // 3. Traverse list
-    // 4. Display each agent's information
-}
-
-/*
- * Function: isEmpty
- * Owner: Nour Mohamed
- * Purpose: Check if list is empty
- */
-bool LinkedList::isEmpty() {
-    // TODO: Implemented by Nour Mohamed
-    // Return true if head == NULL
-    return true;  // Placeholder
-}
-
-/*
- * Function: getCount
- * Owner: Nour Mohamed
- * Purpose: Get total number of agents
- */
-int LinkedList::getCount() {
-    // TODO: Implemented by Nour Mohamed
-    // Return count
-    return 0;  // Placeholder
-}
-
-/*
- * Function: assignRequest
- * Owner: Nour Mohamed
- * Purpose: Increment assigned requests for an agent
- */
-bool LinkedList::assignRequest(int agentId) {
-    // TODO: Implemented by Nour Mohamed
-    // 1. Search for agent
-    // 2. If found, increment assignedRequests
-    // 3. Return true if successful
-    return false;  // Placeholder
-}
-
-// ========================================
-// SECTION 2: هبه رجب (Functions 8-14)
-// ========================================
-
-/*
- * Destructor
- * Owner: Heba Ragab
- * Purpose: Delete all nodes and free memory
- * NOTE: CRITICAL - Must prevent memory leaks!
- */
 LinkedList::~LinkedList() {
-    // TODO: Implemented by Heba Ragab
-    // 1. Traverse list
-    // 2. Delete each node
-    // 3. Free all memory
+    Node* current = head;
+    while (current != NULL) {
+        Node* temp = current;
+        current = current->next;
+        delete temp;
+    }
 }
 
-/*
- * Function: deleteAgent
- * Owner: Heba Ragab
- * Purpose: Remove agent by ID
- * NOTE: Handle head, middle, tail cases + memory management
- */
+
+bool LinkedList::insertAgent(int agentId, string name, string specialization,
+    string email, string phoneNumber) {
+    if (searchAgent(agentId) != NULL)  
+        return false;
+
+
+    Node* newNode = new Node;
+    newNode->data.agentId = agentId;
+    newNode->data.name = name;
+    newNode->data.specialization = specialization;
+    newNode->data.email = email;
+    newNode->data.phoneNumber = phoneNumber;
+    newNode->data.assignedRequests = 0;
+    newNode->data.isAvailable = true;
+    newNode->next = NULL;
+
+
+    if (head == NULL) {
+        head = newNode;
+    }
+    else {
+        Node* current = head;
+        while (current->next != NULL)
+            current = current->next;
+        current->next = newNode;
+    }
+    count++;
+    return true;
+}
+
+
 bool LinkedList::deleteAgent(int agentId) {
-    // TODO: Implemented by Heba Ragab
-    // 1. Find agent
-    // 2. Handle different cases (head/middle/tail)
-    // 3. Update pointers
-    // 4. Delete node and free memory
-    // 5. Update count
-    // 6. Return true if deleted
-    return false;  // Placeholder
+    if (head == NULL)
+        return false;
+
+
+    if (head->data.agentId == agentId) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+        count--;
+        return true;
+    }
+
+     
+    Node* prev = head;
+    Node* current = head->next;
+    while (current != NULL) {
+        if (current->data.agentId == agentId) {
+            prev->next = current->next;
+            delete current;
+            count--;
+            return true;
+        }
+        prev = current;
+        current = current->next;
+    }
+    return false;
+
 }
 
-/*
- * Function: updateAgent
- * Owner: Heba Ragab
- * Purpose: Modify agent information
- */
+
+
+Node* LinkedList::searchAgent(int agentId) {
+Node* current = head;
+while (current != NULL) {
+    if (current->data.agentId == agentId){
+        return current;
+        }
+    current = current->next;                    
+}
+return NULL;
+}
+
+
+
+void LinkedList::displayAgents() {
+    if (head == NULL) {
+        cout << "No agents in the system." << endl;
+        return;
+    }
+
+    cout << "ID\tName\tSpecialization\tEmail\t\tPhone\t\tAssigned\tAvailable" << endl;
+    cout << "----------------------------------------------------------------------------------------" << endl;
+
+    Node* current = head;
+    while (current != NULL) {
+        cout << current->data.agentId << "\t";
+        cout << current->data.name << "\t";
+        cout << current->data.specialization << "\t";
+        cout << current->data.email << "\t";
+        cout << current->data.phoneNumber << "\t";
+        cout << current->data.assignedRequests << "\t\t";
+        cout << (current->data.isAvailable ? "Yes" : "No") << endl;
+
+        current = current->next;
+    }
+}
+
+
+
 bool LinkedList::updateAgent(int agentId, string name, string specialization,
-                              string email, string phoneNumber) {
-    // TODO: Implemented by Heba Ragab
-    // 1. Search for agent
-    // 2. If found, update fields (if not empty)
-    // 3. Return true if successful
-    return false;  // Placeholder
+    string email, string phoneNumber) {
+    Node* agent = searchAgent(agentId);
+    if (agent == NULL)
+        return false;
+
+
+    if(!name.empty())
+        agent->data.name = name;
+
+    if (!specialization.empty())
+        agent->data.specialization = specialization;
+
+    if (!email.empty())
+        agent->data.email = email;
+
+    if(!phoneNumber.empty())
+        agent->data.phoneNumber = phoneNumber;
+
+    return true;
 }
 
-/*
- * Function: unassignRequest
- * Owner: Heba Ragab
- * Purpose: Decrement assigned requests for an agent
- */
+
+int LinkedList::getCount() {
+    return count;
+}
+
+
+bool LinkedList::isEmpty() {
+    return (head == NULL);
+}
+
+
+bool LinkedList::assignRequest(int agentId) {
+    Node* agent = searchAgent(agentId);    
+    if (agent == NULL || !agent->data.isAvailable)
+        return false;
+
+    agent->data.assignedRequests++;
+    return true;
+}
+
+
 bool LinkedList::unassignRequest(int agentId) {
-    // TODO: Implemented by Heba Ragab
-    // 1. Search for agent
-    // 2. If found, decrement assignedRequests (check > 0)
-    // 3. Return true if successful
-    return false;  // Placeholder
+    Node* agent = searchAgent(agentId);
+    if (agent == NULL) 
+        return false;
+    if (agent->data.assignedRequests > 0) {
+        agent->data.assignedRequests--;
+    }
+    return true;
 }
 
-/*
- * Function: setAvailability
- * Owner: Heba Ragab
- * Purpose: Change agent availability
- */
+
 bool LinkedList::setAvailability(int agentId, bool available) {
-    // TODO: Implemented by Heba Ragab
-    // 1. Search for agent
-    // 2. If found, set isAvailable
-    // 3. Return true if successful
-    return false;  // Placeholder
+    Node* agent = searchAgent(agentId);
+    if (agent == NULL)
+        return false;
+
+    agent->data.isAvailable = available;
+    return true;
 }
 
-/*
- * Function: findAvailableAgent
- * Owner: Heba Ragab
- * Purpose: Find available agent with matching specialization
- */
+
+
 Node* LinkedList::findAvailableAgent(string specialization) {
-    // TODO: Implemented by Heba Ragab
-    // 1. Traverse list
-    // 2. Find agent where isAvailable == true AND specialization matches
-    // 3. Return node if found, NULL otherwise
-    return NULL;  // Placeholder
+    Node* current = head;
+    while (current != NULL) {
+        if (current->data.isAvailable &&
+            current->data.specialization == specialization) {
+            return current;
+        }
+        current = current->next;
+    }
+    return NULL;
 }
 
-/*
- * Function: clear
- * Owner: Heba Ragab
- * Purpose: Remove all agents
- * NOTE: Must free all memory!
- */
+
 void LinkedList::clear() {
-    // TODO: Implemented by Heba Ragab
-    // 1. Traverse list
-    // 2. Delete each node
-    // 3. Free memory
-    // 4. Set head to NULL, count to 0
+    Node* current = head;
+    while (current != NULL) {
+        Node* temp = current;  
+        current = current->next;
+        delete temp;
+    }
+    head = NULL;
+    count = 0;
 }
+
+
+
+
