@@ -19,18 +19,15 @@ bool isAllDigits(const string& text);
 bool looksLikeEmail(const string& text);
 
 int main() {
-    // 1. Display welcome message
     cout << "========================================" << endl;
     cout << "   Help Desk Priority Simulation" << endl;
     cout << "   CS212 - Data Structures Project" << endl;
     cout << "========================================" << endl;
     cout << endl;
 
-    // 2. Create HelpDesk object
     HelpDesk helpDesk;
 
-
-    int choice;
+    int choice = -1;
     bool running = true;
 
     while (running) {
@@ -39,36 +36,27 @@ int main() {
 
         switch (choice) {
             case 1:
-                // Request Management submenu
                 handleRequestManagement(helpDesk);
                 break;
             case 2:
-                // Agent Management submenu
                 handleAgentManagement(helpDesk);
                 break;
             case 3:
-                // View Operations submenu
                 handleViewOperations(helpDesk);
                 break;
             case 4:
-                // Search Operations submenu
                 handleSearchOperations(helpDesk);
                 break;
             case 5:
-                // Display Statistics
                 helpDesk.displayStatistics();
                 break;
             case 6:
-                // Run Tests
                 runTests(helpDesk);
                 break;
             case 0:
-                // Exit
                 cout << "\nThank you for using Help Desk System!" << endl;
                 running = false;
                 break;
-            default:
-                cout << "\nInvalid choice! Please try again." << endl;
         }
 
         if (running) {
@@ -80,15 +68,8 @@ int main() {
     return 0;
 }
 
-/*
- * Function: displayMainMenu
- * Purpose: Show main menu options to user
- */
 void displayMainMenu() {
-    // TODO: Display organized menu
-    cout << "\n========================================" << endl;
-    cout << "           MAIN MENU" << endl;
-    cout << "========================================" << endl;
+    cout << "\n--- MAIN MENU ---" << endl;
     cout << "1. Request Management" << endl;
     cout << "2. Agent Management" << endl;
     cout << "3. View Operations" << endl;
@@ -96,292 +77,212 @@ void displayMainMenu() {
     cout << "5. Display Statistics" << endl;
     cout << "6. Run System Tests" << endl;
     cout << "0. Exit" << endl;
-    cout << "========================================" << endl;
 }
 
-/*
- * Function: handleRequestManagement
- * Purpose: Submenu for request operations
- */
 void handleRequestManagement(HelpDesk& helpDesk) {
     int choice = -1;
     while (choice != 0) {
-        cout << "\n--- Request Management ---\n";
-        cout << "1. Create New Request\n";
-        cout << "2. Process Next Request\n";
-        cout << "3. Resolve Request\n";
-        cout << "4. Escalate Request\n";
-        cout << "5. View Pending Requests\n";
-        cout << "6. View Escalations\n";
-        cout << "7. Process Latest Escalation\n";
-        cout << "0. Back to Main Menu\n";
+        cout << "\n--- Request Management ---" << endl;
+        cout << "1. Create New Request" << endl;
+        cout << "2. Process Next Request" << endl;
+        cout << "3. Resolve Request" << endl;
+        cout << "4. Escalate Request" << endl;
+        cout << "5. View Pending Requests" << endl;
+        cout << "6. View Escalations" << endl;
+        cout << "7. Process Latest Escalation" << endl;
+        cout << "0. Back to Main Menu" << endl;
         choice = getValidatedIntInput("Enter your choice: ", 0, 7);
 
-        switch (choice) {
-            case 1: {
-                string customer = getValidatedStringInput("Customer name: ");
-                string issue    = getValidatedStringInput("Issue type (e.g. Network): ");
-                string desc     = getValidatedStringInput("Description: ");
-                int priority    = getValidatedIntInput("Priority (1=High, 2=Medium, 3=Low): ", 1, 3);
-                int id = helpDesk.createRequest(customer, issue, desc, priority);
-                if (id < 0) cout << "  [!] Could not create the request.\n";
-                else cout << "Request created with ID " << id << ".\n";
-                break;
+        if (choice == 1) {
+            string customer = getValidatedStringInput("Customer name: ");
+            string issue = getValidatedStringInput("Issue type: ");
+            string desc = getValidatedStringInput("Description: ");
+            int priority = getValidatedIntInput("Priority (1=High, 2=Medium, 3=Low): ", 1, 3);
+
+            int id = helpDesk.createRequest(customer, issue, desc, priority);
+            if (id < 0) {
+                cout << "Could not create request." << endl;
+            } else {
+                cout << "Request created with ID: " << id << endl;
             }
-            case 2:
-                if (helpDesk.processNextRequest()) cout << "The next request was assigned to an agent.\n";
-                else cout << "  [!] Nothing processed: the queue is empty or no agent is available.\n";
-                break;
-            case 3: {
-                int id = getValidatedIntInput("Request ID to resolve: ", 1, 999999);
-                if (!helpDesk.searchRequestById(id)) cout << "  [!] Request not found.\n";
-                else if (helpDesk.resolveRequest(id)) cout << "Request #" << id << " resolved.\n";
-                else cout << "  [!] Could not resolve (the request must be assigned to an agent first).\n";
-                break;
+        } else if (choice == 2) {
+            if (helpDesk.processNextRequest()) {
+                cout << "Next request assigned to an agent." << endl;
+            } else {
+                cout << "No request processed." << endl;
             }
-            case 4: {
-                int id = getValidatedIntInput("Request ID to escalate: ", 1, 999999);
-                if (!helpDesk.searchRequestById(id)) {
-                    cout << "  [!] Request not found.\n";
+        } else if (choice == 3) {
+            int id = getValidatedIntInput("Request ID to resolve: ", 1, 999999);
+            if (!helpDesk.searchRequestById(id)) {
+                cout << "Request not found." << endl;
+            } else if (helpDesk.resolveRequest(id)) {
+                cout << "Request resolved." << endl;
+            } else {
+                cout << "Could not resolve request." << endl;
+            }
+        } else if (choice == 4) {
+            int id = getValidatedIntInput("Request ID to escalate: ", 1, 999999);
+            if (!helpDesk.searchRequestById(id)) {
+                cout << "Request not found." << endl;
+            } else {
+                string agent = getValidatedStringInput("Agent name: ");
+                string reason = getValidatedStringInput("Reason: ");
+                if (helpDesk.escalateRequest(id, agent, reason)) {
+                    cout << "Request escalated." << endl;
                 } else {
-                    string agent  = getValidatedStringInput("Your name (agent): ");
-                    string reason = getValidatedStringInput("Reason for escalation: ");
-                    if (helpDesk.escalateRequest(id, agent, reason)) cout << "Request #" << id << " escalated.\n";
-                    else cout << "  [!] Could not escalate this request.\n";
+                    cout << "Could not escalate request." << endl;
                 }
-                break;
             }
-            case 5:
-                helpDesk.viewPendingRequests();
-                break;
-            case 6:
-                helpDesk.viewEscalations();
-                break;
-            case 7:
-                if (helpDesk.processEscalation()) cout << "The latest escalation was processed.\n";
-                else cout << "  [!] There are no escalations.\n";
-                break;
+        } else if (choice == 5) {
+            helpDesk.viewPendingRequests();
+        } else if (choice == 6) {
+            helpDesk.viewEscalations();
+        } else if (choice == 7) {
+            if (helpDesk.processEscalation()) {
+                cout << "Latest escalation processed." << endl;
+            } else {
+                cout << "No escalations to process." << endl;
+            }
         }
     }
 }
 
-
-/*
- * Function: handleAgentManagement
- * Purpose: Submenu for agent operations
- */
 void handleAgentManagement(HelpDesk& helpDesk) {
     int choice = -1;
     while (choice != 0) {
-        cout << "\n--- Agent Management ---\n";
-        cout << "1. Add New Agent\n";
-        cout << "2. Remove Agent\n";
-        cout << "3. View All Agents\n";
-        cout << "4. Assign Agent to Request\n";
-        cout << "0. Back to Main Menu\n";
+        cout << "\n--- Agent Management ---" << endl;
+        cout << "1. Add New Agent" << endl;
+        cout << "2. Remove Agent" << endl;
+        cout << "3. View All Agents" << endl;
+        cout << "4. Assign Agent to Request" << endl;
+        cout << "0. Back to Main Menu" << endl;
         choice = getValidatedIntInput("Enter your choice: ", 0, 4);
 
-        switch (choice) {
-            case 1: {
-                int id         = getValidatedIntInput("Agent ID: ", 1, 999999);
-                string name    = getValidatedStringInput("Agent name: ");
-                string special = getValidatedStringInput("Specialization (e.g. Hardware): ");
+        if (choice == 1) {
+            int id = getValidatedIntInput("Agent ID: ", 1, 999999);
+            string name = getValidatedStringInput("Agent name: ");
+            string special = getValidatedStringInput("Specialization: ");
 
-                string email = getValidatedStringInput("Email: ");
-                while (!looksLikeEmail(email)) {
-                    cout << "  [!] The email must look like name@example.com\n";
-                    email = getValidatedStringInput("Email: ");
-                }
-
-                string phone = getValidatedStringInput("Phone number (digits only): ");
-                while (!isAllDigits(phone) || phone.size() < 7) {
-                    cout << "  [!] The phone number must be at least 7 digits (digits only).\n";
-                    phone = getValidatedStringInput("Phone number (digits only): ");
-                }
-
-                if (helpDesk.addAgent(id, name, special, email, phone)) cout << "Agent added.\n";
-                else cout << "  [!] Could not add the agent (the ID may already exist).\n";
-                break;
+            string email = getValidatedStringInput("Email: ");
+            while (!looksLikeEmail(email)) {
+                cout << "Invalid email format." << endl;
+                email = getValidatedStringInput("Email: ");
             }
-            case 2: {
-                int id = getValidatedIntInput("Agent ID to remove: ", 1, 999999);
-                if (helpDesk.removeAgent(id)) cout << "Agent removed.\n";
-                else cout << "  [!] Could not remove (agent not found, or has active requests).\n";
-                break;
+
+            string phone = getValidatedStringInput("Phone (digits only): ");
+            while (!isAllDigits(phone) || phone.size() < 7) {
+                cout << "Phone must be at least 7 digits." << endl;
+                phone = getValidatedStringInput("Phone (digits only): ");
             }
-            case 3:
-                helpDesk.viewAllAgents();
-                break;
-            case 4: {
-                int requestId = getValidatedIntInput("Request ID: ", 1, 999999);
-                if (!helpDesk.searchRequestById(requestId)) {
-                    cout << "  [!] Request not found.\n";
+
+            if (helpDesk.addAgent(id, name, special, email, phone)) {
+                cout << "Agent added." << endl;
+            } else {
+                cout << "Could not add agent." << endl;
+            }
+        } else if (choice == 2) {
+            int id = getValidatedIntInput("Agent ID to remove: ", 1, 999999);
+            if (helpDesk.removeAgent(id)) {
+                cout << "Agent removed." << endl;
+            } else {
+                cout << "Could not remove agent." << endl;
+            }
+        } else if (choice == 3) {
+            helpDesk.viewAllAgents();
+        } else if (choice == 4) {
+            int requestId = getValidatedIntInput("Request ID: ", 1, 999999);
+            if (!helpDesk.searchRequestById(requestId)) {
+                cout << "Request not found." << endl;
+            } else {
+                int agentId = getValidatedIntInput("Agent ID: ", 1, 999999);
+                if (helpDesk.assignAgentToRequest(requestId, agentId)) {
+                    cout << "Agent assigned." << endl;
                 } else {
-                    int agentId = getValidatedIntInput("Agent ID: ", 1, 999999);
-                    if (helpDesk.assignAgentToRequest(requestId, agentId)) cout << "Request assigned to the agent.\n";
-                    else cout << "  [!] Could not assign (check the agent ID, and that the request is waiting).\n";
+                    cout << "Could not assign agent." << endl;
                 }
-                break;
             }
         }
     }
 }
 
-/*
- * Function: handleViewOperations
- * Purpose: Submenu for viewing data
- */
 void handleViewOperations(HelpDesk& helpDesk) {
     int choice = -1;
     while (choice != 0) {
-        cout << "\n--- View Operations ---\n";
-        cout << "1. View Specific Request\n";
-        cout << "2. View All Requests (sorted)\n";
-        cout << "3. View All Agents\n";
-        cout << "4. View Pending Requests\n";
-        cout << "5. View Escalations\n";
-        cout << "6. View Statistics\n";
-        cout << "0. Back to Main Menu\n";
+        cout << "\n--- View Operations ---" << endl;
+        cout << "1. View Specific Request" << endl;
+        cout << "2. View All Requests" << endl;
+        cout << "3. View All Agents" << endl;
+        cout << "4. View Pending Requests" << endl;
+        cout << "5. View Escalations" << endl;
+        cout << "6. View Statistics" << endl;
+        cout << "0. Back to Main Menu" << endl;
         choice = getValidatedIntInput("Enter your choice: ", 0, 6);
 
-        switch (choice) {
-            case 1: {
-                int id = getValidatedIntInput("Request ID: ", 1, 999999);
-                helpDesk.viewRequest(id);
-                break;
-            }
-            case 2:
-                helpDesk.viewAllRequests();
-                break;
-            case 3:
-                helpDesk.viewAllAgents();
-                break;
-            case 4:
-                helpDesk.viewPendingRequests();
-                break;
-            case 5:
-                helpDesk.viewEscalations();
-                break;
-            case 6:
-                helpDesk.displayStatistics();
-                break;
+        if (choice == 1) {
+            int id = getValidatedIntInput("Request ID: ", 1, 999999);
+            helpDesk.viewRequest(id);
+        } else if (choice == 2) {
+            helpDesk.viewAllRequests();
+        } else if (choice == 3) {
+            helpDesk.viewAllAgents();
+        } else if (choice == 4) {
+            helpDesk.viewPendingRequests();
+        } else if (choice == 5) {
+            helpDesk.viewEscalations();
+        } else if (choice == 6) {
+            helpDesk.displayStatistics();
         }
     }
 }
-/*
- * Function: handleSearchOperations
- * Purpose: Submenu for search and sort operations
- */
+
 void handleSearchOperations(HelpDesk& helpDesk) {
-    int choice;
-    bool running = true;
-    
-    while (running) {
-        cout << "\n========================================" << endl;
-        cout << "       SEARCH OPERATIONS MENU" << endl;
-        cout << "========================================" << endl;
+    int choice = -1;
+    while (choice != 0) {
+        cout << "\n--- Search Operations ---" << endl;
         cout << "1. Search Request by ID" << endl;
         cout << "2. Search Agent by Name" << endl;
         cout << "3. Sort Requests by Priority" << endl;
         cout << "0. Back to Main Menu" << endl;
-        cout << "========================================" << endl;
-        cout << "Enter your choice: ";
-        cin >> choice;
-        
-        if (cin.fail()) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "\n Invalid input! Please enter a number." << endl;
-            continue;
-        }
-        
-        switch (choice) {
-            case 1: {
-                int requestId;
-                cout << "\nEnter Request ID: ";
-                cin >> requestId;
-                
-                if (cin.fail()) {
-                    cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                    cout << " Invalid ID!" << endl;
-                    break;
-                }
-                
-                cout << "\nSearching for Request #" << requestId << "..." << endl;
-                bool found = helpDesk.searchRequestById(requestId);
-                
-                if (found) {
-                    cout << " Request found in system!" << endl;
-                } else {
-                    cout << " Request not found." << endl;
-                }
-                break;
+        choice = getValidatedIntInput("Enter your choice: ", 0, 3);
+
+        if (choice == 1) {
+            int id = getValidatedIntInput("Request ID: ", 1, 999999);
+            if (helpDesk.searchRequestById(id)) {
+                cout << "Request found." << endl;
+            } else {
+                cout << "Request not found." << endl;
             }
-            
-            case 2: {
-                string agentName;
-                cout << "\nEnter Agent Name: ";
-                cin.ignore();
-                getline(cin, agentName);
-                
-                if (agentName.empty()) {
-                    cout << " Name cannot be empty!" << endl;
-                    break;
-                }
-                
-                cout << "\nSearching for agent: " << agentName << "..." << endl;
-                helpDesk.linearSearchAgent(agentName);
-                break;
-            }
-            
-            case 3: {
-                cout << "\n Sorting requests by priority..." << endl;
-                helpDesk.sortRequestsByPriority();
-                cout << " Requests sorted successfully!" << endl;
-                cout << "\nTip: Use 'View All Requests' to see sorted list." << endl;
-                break;
-            }
-            
-            case 0:
-                cout << "\n Returning to main menu..." << endl;
-                running = false;
-                break;
-                
-            default:
-                cout << "\n Invalid choice! Please select 0-3." << endl;
-        }
-        
-        if (running && choice != 0) {
-            cout << "\nPress Enter to continue...";
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cin.get();
+        } else if (choice == 2) {
+            string name = getValidatedStringInput("Agent name: ");
+            helpDesk.linearSearchAgent(name);
+        } else if (choice == 3) {
+            helpDesk.sortRequestsByPriority();
+            cout << "Requests sorted." << endl;
         }
     }
 }
 
-
 int testsPassed = 0;
 int testsFailed = 0;
+
 void check(const string& name, bool passed) {
     if (passed) {
-        cout << "  [PASS] " << name << "\n";
+        cout << "  [PASS] " << name << endl;
         testsPassed++;
     } else {
-        cout << "  [FAIL] " << name << "\n";
+        cout << "  [FAIL] " << name << endl;
         testsFailed++;
     }
 }
 
-
 void runTests(HelpDesk& helpDesk) {
-    (void)helpDesk;                 
+    (void)helpDesk;
     testsPassed = 0;
     testsFailed = 0;
 
-    cout << "\n========== RUNNING TEST SUITE ==========\n";
+    cout << "\n========== RUNNING TEST SUITE ==========" << endl;
 
-    cout << "\nTest 1: Stack (escalations)\n";
+    cout << "\nTest 1: Stack (escalations)" << endl;
     {
         HelpDesk hd;
         int r1 = hd.createRequest("Ali Hassan", "Server", "Server is down", 2);
@@ -394,10 +295,10 @@ void runTests(HelpDesk& helpDesk) {
         check("pop from an empty stack fails", !hd.processEscalation());
     }
 
-    cout << "\nTest 2: Queue (priority order)\n";
+    cout << "\nTest 2: Queue (priority order)" << endl;
     {
         HelpDesk hd;
-        int low  = hd.createRequest("Low User", "Printer", "Slow printer", 3);
+        int low = hd.createRequest("Low User", "Printer", "Slow printer", 3);
         int high = hd.createRequest("High User", "Server", "Server is down", 1);
         check("no agent: nothing is processed", !hd.processNextRequest());
         hd.addAgent(1, "Sara Agent", "Hardware", "sara@mail.com", "0123456789");
@@ -409,7 +310,7 @@ void runTests(HelpDesk& helpDesk) {
         check("empty queue: nothing to process", !hd.processNextRequest());
     }
 
-    cout << "\nTest 3: Linked List (agents)\n";
+    cout << "\nTest 3: Linked List (agents)" << endl;
     {
         HelpDesk hd;
         check("add an agent", hd.addAgent(1, "Sara Agent", "Hardware", "sara@mail.com", "0123456789"));
@@ -423,7 +324,7 @@ void runTests(HelpDesk& helpDesk) {
         check("agent can be removed after resolving", hd.removeAgent(1));
     }
 
-    cout << "\nTest 4: BST (requests)\n";
+    cout << "\nTest 4: BST (requests)" << endl;
     {
         HelpDesk hd;
         int a = hd.createRequest("Ahmed Ali", "Printer", "Printer is not working", 3);
@@ -435,7 +336,7 @@ void runTests(HelpDesk& helpDesk) {
         check("empty customer name is rejected", hd.createRequest("", "x", "y", 2) == -1);
     }
 
-    cout << "\nTest 5: Integration\n";
+    cout << "\nTest 5: Integration" << endl;
     {
         HelpDesk hd;
         hd.addAgent(1, "Sara Agent", "Hardware", "sara@mail.com", "0123456789");
@@ -452,7 +353,7 @@ void runTests(HelpDesk& helpDesk) {
         check("assign a missing agent fails", !hd.assignAgentToRequest(r2, 99));
     }
 
-    cout << "\nTest 6: Algorithms (sort and linear search) - check the printed output by eye\n";
+    cout << "\nTest 6: Algorithms (sort and linear search) - check the printed output by eye" << endl;
     {
         HelpDesk hd;
         hd.createRequest("Low Customer", "Printer", "Slow printer", 3);
@@ -460,13 +361,13 @@ void runTests(HelpDesk& helpDesk) {
         hd.addAgent(1, "Sara Agent", "Hardware", "sara@mail.com", "0123456789");
         hd.addAgent(2, "Omar Agent", "Network", "omar@mail.com", "0123456780");
 
-        cout << "  Sorted list (High Customer must come before Low Customer):";
+        cout << "  Sorted list (High Customer must come before Low Customer):" << endl;
         hd.sortRequestsByPriority();
-        cout << "  Search for \"Omar\" (only Omar Agent must appear):\n";
+        cout << "  Search for \"Omar\" (only Omar Agent must appear):" << endl;
         hd.linearSearchAgent("Omar");
     }
 
-    cout << "\nTest 7: Edge cases (empty system)\n";
+    cout << "\nTest 7: Edge cases (empty system)" << endl;
     {
         HelpDesk hd;
         check("process on an empty system fails", !hd.processNextRequest());
@@ -479,13 +380,13 @@ void runTests(HelpDesk& helpDesk) {
         check("a system with one request can find it", hd.searchRequestById(only));
     }
 
-    cout << "\nTest 8: Input validation (you type the answers)\n";
+    cout << "\nTest 8: Input validation (you type the answers)" << endl;
     {
-        cout << "  Try typing letters first, then 99, then a number from 1 to 10.\n";
+        cout << "  Try typing letters first, then 99, then a number from 1 to 10." << endl;
         int number = getValidatedIntInput("  Enter a number from 1 to 10: ", 1, 10);
         check("the accepted number is inside the range", number >= 1 && number <= 10);
 
-        cout << "  Try pressing Enter on an empty line first, then type some text.\n";
+        cout << "  Try pressing Enter on an empty line first, then type some text." << endl;
         string text = getValidatedStringInput("  Type any text: ");
         check("the accepted text is not empty", text != "");
 
@@ -498,26 +399,17 @@ void runTests(HelpDesk& helpDesk) {
         check("looksLikeEmail rejects text with a space", !looksLikeEmail("sa ra@mail.com"));
     }
 
-    cout << "\n========================================\n";
-    cout << "TOTAL: " << testsPassed << " passed, " << testsFailed << " failed\n";
-    cout << "========================================\n";
-    cout << "\nAll tests completed!\n";
+    cout << "\n========================================" << endl;
+    cout << "TOTAL: " << testsPassed << " passed, " << testsFailed << " failed" << endl;
+    cout << "========================================" << endl;
+    cout << "\nAll tests completed!" << endl;
 }
 
-
-/*
- * Function: clearInputBuffer
- * Purpose: Clear input buffer after invalid input
- */
 void clearInputBuffer() {
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
 }
-/*
- * Function: isAllDigits
- * Purpose: Check that a text contains only the digits 0-9
- */
+
 bool isAllDigits(const string& text) {
     if (text.empty()) return false;
     for (int i = 0; i < (int)text.size(); i++) {
@@ -526,78 +418,53 @@ bool isAllDigits(const string& text) {
     return true;
 }
 
-/*
- * Function: looksLikeEmail
- * Purpose: Check that a text looks like name@example.com
- */
 bool looksLikeEmail(const string& text) {
     if (text.find('@') == string::npos) return false;
     if (text.find('.', text.find('@')) == string::npos) return false;
     if (text.find(' ') != string::npos) return false;
     return true;
 }
-/*
- * Function: getValidatedIntInput
- * Purpose: Get integer input with validation and range checking
- * Parameters:
- *   - prompt: Message to display
- *   - min: Minimum allowed value
- *   - max: Maximum allowed value
- * Returns: Validated integer
- */
+
 int getValidatedIntInput(const string& prompt, int min, int max) {
     int number;
     while (true) {
         cout << prompt;
         cin >> number;
 
-        if (cin.eof()) {                    
+        if (cin.eof()) {                         // the input ended: stop the program
             exit(0);
         }
-        if (cin.fail()) {                   
-            cout << "  [!] Please enter a whole number.\n";
+        if (cin.fail()) {
+            cout << "Please enter a number." << endl;
             clearInputBuffer();
             continue;
         }
-        if (cin.peek() != '\n') {           
-            cout << "  [!] Please enter only a whole number.\n";
+        if (cin.peek() != '\n') {                
+            cout << "Please enter only a whole number." << endl;
             clearInputBuffer();
             continue;
         }
-        clearInputBuffer();                 
+        clearInputBuffer();
+
         if (number < min || number > max) {
-            cout << "  [!] The number must be between " << min << " and " << max << ".\n";
+            cout << "Please enter a number between " << min << " and " << max << "." << endl;
             continue;
         }
         return number;
     }
 }
 
-
-
-/*
- * Function: getValidatedStringInput
- * Purpose: Get non-empty string input
- * Parameters:
- *   - prompt: Message to display
- * Returns: Non-empty string
- */
 string getValidatedStringInput(const string& prompt) {
     string value;
-    bool valid = false;
-
-    while (!valid) {
+    while (true) {
         cout << prompt;
-        if (!getline(cin, value)) {          // the input ended: stop the program
+        if (!getline(cin, value)) {              // the input ended: stop the program
             exit(0);
         }
 
-        if (value.find_first_not_of(' ') != string::npos) {   // has at least one real character
-            valid = true;
-        } else {
-            cout << "Error: Input cannot be empty!" << endl;
+        if (value.find_first_not_of(' ') != string::npos) {
+            return value;
         }
+        cout << "Input cannot be empty!" << endl;
     }
-
-    return value;
 }
