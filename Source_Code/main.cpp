@@ -439,7 +439,7 @@ int getValidatedIntInput(const string& prompt, int min, int max) {
             clearInputBuffer();
             continue;
         }
-        if (cin.peek() != '\n') {                
+        if (cin.peek() != '\n') {                // something after the number, like 12abc or 3.5
             cout << "Please enter only a whole number." << endl;
             clearInputBuffer();
             continue;
