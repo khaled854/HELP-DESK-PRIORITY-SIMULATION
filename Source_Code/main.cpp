@@ -5,7 +5,6 @@
 #include <limits>
 using namespace std;
 
-// Function prototypes
 void displayMainMenu();
 void handleRequestManagement(HelpDesk& helpDesk);
 void handleAgentManagement(HelpDesk& helpDesk);
@@ -17,6 +16,9 @@ int getValidatedIntInput(const string& prompt, int min, int max);
 string getValidatedStringInput(const string& prompt);
 bool isAllDigits(const string& text);
 bool looksLikeEmail(const string& text);
+
+int testsPassed = 0;
+int testsFailed = 0;
 
 int main() {
     cout << "========================================" << endl;
@@ -35,28 +37,28 @@ int main() {
         choice = getValidatedIntInput("Enter your choice: ", 0, 6);
 
         switch (choice) {
-            case 1:
-                handleRequestManagement(helpDesk);
-                break;
-            case 2:
-                handleAgentManagement(helpDesk);
-                break;
-            case 3:
-                handleViewOperations(helpDesk);
-                break;
-            case 4:
-                handleSearchOperations(helpDesk);
-                break;
-            case 5:
-                helpDesk.displayStatistics();
-                break;
-            case 6:
-                runTests(helpDesk);
-                break;
-            case 0:
-                cout << "\nThank you for using Help Desk System!" << endl;
-                running = false;
-                break;
+        case 1:
+            handleRequestManagement(helpDesk);
+            break;
+        case 2:
+            handleAgentManagement(helpDesk);
+            break;
+        case 3:
+            handleViewOperations(helpDesk);
+            break;
+        case 4:
+            handleSearchOperations(helpDesk);
+            break;
+        case 5:
+            helpDesk.displayStatistics();
+            break;
+        case 6:
+            runTests(helpDesk);
+            break;
+        case 0:
+            cout << "\nThank you for using Help Desk System!" << endl;
+            running = false;
+            break;
         }
 
         if (running) {
@@ -102,45 +104,58 @@ void handleRequestManagement(HelpDesk& helpDesk) {
             int id = helpDesk.createRequest(customer, issue, desc, priority);
             if (id < 0) {
                 cout << "Could not create request." << endl;
-            } else {
+            }
+            else {
                 cout << "Request created with ID: " << id << endl;
             }
-        } else if (choice == 2) {
+        }
+        else if (choice == 2) {
             if (helpDesk.processNextRequest()) {
                 cout << "Next request assigned to an agent." << endl;
-            } else {
+            }
+            else {
                 cout << "No request processed." << endl;
             }
-        } else if (choice == 3) {
+        }
+        else if (choice == 3) {
             int id = getValidatedIntInput("Request ID to resolve: ", 1, 999999);
             if (!helpDesk.searchRequestById(id)) {
                 cout << "Request not found." << endl;
-            } else if (helpDesk.resolveRequest(id)) {
+            }
+            else if (helpDesk.resolveRequest(id)) {
                 cout << "Request resolved." << endl;
-            } else {
+            }
+            else {
                 cout << "Could not resolve request." << endl;
             }
-        } else if (choice == 4) {
+        }
+        else if (choice == 4) {
             int id = getValidatedIntInput("Request ID to escalate: ", 1, 999999);
             if (!helpDesk.searchRequestById(id)) {
                 cout << "Request not found." << endl;
-            } else {
+            }
+            else {
                 string agent = getValidatedStringInput("Agent name: ");
                 string reason = getValidatedStringInput("Reason: ");
                 if (helpDesk.escalateRequest(id, agent, reason)) {
                     cout << "Request escalated." << endl;
-                } else {
+                }
+                else {
                     cout << "Could not escalate request." << endl;
                 }
             }
-        } else if (choice == 5) {
+        }
+        else if (choice == 5) {
             helpDesk.viewPendingRequests();
-        } else if (choice == 6) {
+        }
+        else if (choice == 6) {
             helpDesk.viewEscalations();
-        } else if (choice == 7) {
+        }
+        else if (choice == 7) {
             if (helpDesk.processEscalation()) {
                 cout << "Latest escalation processed." << endl;
-            } else {
+            }
+            else {
                 cout << "No escalations to process." << endl;
             }
         }
@@ -177,27 +192,34 @@ void handleAgentManagement(HelpDesk& helpDesk) {
 
             if (helpDesk.addAgent(id, name, special, email, phone)) {
                 cout << "Agent added." << endl;
-            } else {
+            }
+            else {
                 cout << "Could not add agent." << endl;
             }
-        } else if (choice == 2) {
+        }
+        else if (choice == 2) {
             int id = getValidatedIntInput("Agent ID to remove: ", 1, 999999);
             if (helpDesk.removeAgent(id)) {
                 cout << "Agent removed." << endl;
-            } else {
+            }
+            else {
                 cout << "Could not remove agent." << endl;
             }
-        } else if (choice == 3) {
+        }
+        else if (choice == 3) {
             helpDesk.viewAllAgents();
-        } else if (choice == 4) {
+        }
+        else if (choice == 4) {
             int requestId = getValidatedIntInput("Request ID: ", 1, 999999);
             if (!helpDesk.searchRequestById(requestId)) {
                 cout << "Request not found." << endl;
-            } else {
+            }
+            else {
                 int agentId = getValidatedIntInput("Agent ID: ", 1, 999999);
                 if (helpDesk.assignAgentToRequest(requestId, agentId)) {
                     cout << "Agent assigned." << endl;
-                } else {
+                }
+                else {
                     cout << "Could not assign agent." << endl;
                 }
             }
@@ -221,15 +243,20 @@ void handleViewOperations(HelpDesk& helpDesk) {
         if (choice == 1) {
             int id = getValidatedIntInput("Request ID: ", 1, 999999);
             helpDesk.viewRequest(id);
-        } else if (choice == 2) {
+        }
+        else if (choice == 2) {
             helpDesk.viewAllRequests();
-        } else if (choice == 3) {
+        }
+        else if (choice == 3) {
             helpDesk.viewAllAgents();
-        } else if (choice == 4) {
+        }
+        else if (choice == 4) {
             helpDesk.viewPendingRequests();
-        } else if (choice == 5) {
+        }
+        else if (choice == 5) {
             helpDesk.viewEscalations();
-        } else if (choice == 6) {
+        }
+        else if (choice == 6) {
             helpDesk.displayStatistics();
         }
     }
@@ -249,27 +276,28 @@ void handleSearchOperations(HelpDesk& helpDesk) {
             int id = getValidatedIntInput("Request ID: ", 1, 999999);
             if (helpDesk.searchRequestById(id)) {
                 cout << "Request found." << endl;
-            } else {
+            }
+            else {
                 cout << "Request not found." << endl;
             }
-        } else if (choice == 2) {
+        }
+        else if (choice == 2) {
             string name = getValidatedStringInput("Agent name: ");
             helpDesk.linearSearchAgent(name);
-        } else if (choice == 3) {
+        }
+        else if (choice == 3) {
             helpDesk.sortRequestsByPriority();
             cout << "Requests sorted." << endl;
         }
     }
 }
 
-int testsPassed = 0;
-int testsFailed = 0;
-
 void check(const string& name, bool passed) {
     if (passed) {
         cout << "  [PASS] " << name << endl;
         testsPassed++;
-    } else {
+    }
+    else {
         cout << "  [FAIL] " << name << endl;
         testsFailed++;
     }
@@ -431,7 +459,7 @@ int getValidatedIntInput(const string& prompt, int min, int max) {
         cout << prompt;
         cin >> number;
 
-        if (cin.eof()) {                         // the input ended: stop the program
+        if (cin.eof()) {
             exit(0);
         }
         if (cin.fail()) {
@@ -439,7 +467,7 @@ int getValidatedIntInput(const string& prompt, int min, int max) {
             clearInputBuffer();
             continue;
         }
-        if (cin.peek() != '\n') {                // something after the number, like 12abc or 3.5
+        if (cin.peek() != '\n') {
             cout << "Please enter only a whole number." << endl;
             clearInputBuffer();
             continue;
@@ -458,7 +486,7 @@ string getValidatedStringInput(const string& prompt) {
     string value;
     while (true) {
         cout << prompt;
-        if (!getline(cin, value)) {              // the input ended: stop the program
+        if (!getline(cin, value)) {
             exit(0);
         }
 
