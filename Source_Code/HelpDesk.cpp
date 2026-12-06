@@ -398,20 +398,32 @@ return false;
  * Purpose: Display single request details
  */
 void HelpDesk::viewRequest(int requestId) {
-    // TODO: Implemented by Nour Wael
-    // 1. Search in BST
-    // 2. If found, display all details
-    // 3. If not found, display error
-}
-
-/*
+    ServiceRequest* r = requestTree.search(requestId);   // search in the BST
+    if (r == nullptr) {
+        cout << "  [!] Request #" << requestId << " not found.\n";
+        return;
+    }
+    cout << "\n--- Request #" << r->requestId << " ---\n";
+    cout << "  Customer    : " << r->customerName << "\n";
+    cout << "  Issue type  : " << r->issueType << "\n";
+    cout << "  Description : " << r->description << "\n";
+    cout << "  Priority    : " << r->priority << " (1=High, 2=Medium, 3=Low)\n";
+    cout << "  Status      : " << r->status << "\n";
+    if (r->assignedAgentId != -1) {
+        cout << "  Agent ID    : " << r->assignedAgentId << "\n";
+    }
+    cout << "  Created     : " << r->createdTime << "\n";
+    if (!r->resolvedTime.empty()) {
+        cout << "  Resolved    : " << r->resolvedTime << "\n";
+    }
+}/*
  * Function: viewAllRequests
  * Owner: Nour Wael
  * Purpose: Display all requests in sorted order
  */
 void HelpDesk::viewAllRequests() {
-    // TODO: Implemented by Nour Wael
-    // Call requestTree.inorderTraversal()
+    cout << "\n--- All requests (" << requestTree.getCount() << ") ---\n";
+    requestTree.inorderTraversal();
 }
 
 /*
@@ -420,6 +432,6 @@ void HelpDesk::viewAllRequests() {
  * Purpose: Display all agents
  */
 void HelpDesk::viewAllAgents() {
-    // TODO: Implemented by Nour Wael
-    // Call agentList.displayAgents()
+    cout << "\n--- Agents (" << agentList.getCount() << ") ---\n";
+    agentList.displayAgents();
 }
