@@ -2,26 +2,14 @@
 
 #include "Queue.h"
 
-// ========================================
-// SECTION 1: عمر محمد (Functions 1-5)
-// ========================================
-
-/*
- * Constructor
- * Owner: Omar Mohamed
- * Purpose: Initialize empty queue
- */
+//Owner: Omar Mohamed
 Queue::Queue() {
     frontIndex = 0;
     rearIndex = -1;
     count = 0;
 }
 
-/*
- * Function: enqueue
- * Owner: Omar Mohamed
- * Purpose: Add request to queue
- */
+//Owner: Omar Mohamed
 bool Queue::enqueue(int requestId, string customerName, string issueType,
                     string description, int priority, string timestamp) {
      if (count == MAX_SIZE) {
@@ -44,11 +32,7 @@ bool Queue::enqueue(int requestId, string customerName, string issueType,
     return true;
 }
 
-/*
- * Function: front
- * Owner: Omar Mohamed
- * Purpose: View front request
- */
+//Owner: Omar Mohamed
 ServiceRequest Queue::front() {
     ServiceRequest empty;
     empty.requestId = -1;
@@ -57,20 +41,14 @@ ServiceRequest Queue::front() {
     }
     return data[frontIndex];
 }
-/*
- * Function: isEmpty
- * Owner: Omar Mohamed
- * Purpose: Check if empty
- */
+
+//Owner: Omar Mohamed
+
 bool Queue::isEmpty() {
     return count == 0;
 }
 
-/*
- * Function: size
- * Owner: Omar Mohamed
- * Purpose: Get current size
- */
+//Owner: Omar Mohamed
 int Queue::size() {
      return count;
 }
