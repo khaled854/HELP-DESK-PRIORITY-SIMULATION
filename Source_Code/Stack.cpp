@@ -66,60 +66,45 @@ bool Stack::isEmpty() {
     }
 }
 
-// ========================================
-// SECTION 2: Khaled Taha_200086386
-// ========================================
 
-/*
- * Owner: Khaled Taha
- */
+
+// Section 2 - Khaled Taha (200086386)
+
 Stack::~Stack() {
     top = -1;
 }
 
-/*
- * Owner: Khaled Taha
- */
 bool Stack::isFull() {
-    return (top == MAX_SIZE - 1);
+    return top == MAX_SIZE - 1;
 }
 
-
-/*
- * Owner: Khaled Taha
- */
 int Stack::size() {
-    return (top + 1);
+    return top + 1;
 }
 
-/*
- * Owner: Khaled Taha
- */
 void Stack::display() {
     cout << "\n=== Escalations Stack ===" << endl;
-    
+
     if (isEmpty()) {
         cout << "No escalations in stack." << endl;
         return;
     }
-    
-    cout << "Total Escalations: " << (top + 1) << endl;
-    cout << "---" << endl;
-    
+
+    cout << "Total Escalations: " << size() << endl;
+
     for (int i = top; i >= 0; i--) {
+        cout << "---" << endl;
         cout << "Position " << (top - i + 1) << ":" << endl;
         cout << "  Request ID: " << data[i].requestId << endl;
         cout << "  Agent: " << data[i].agentName << endl;
         cout << "  Reason: " << data[i].reason << endl;
         cout << "  Time: " << data[i].timestamp << endl;
         cout << "  Priority: " << data[i].priorityLevel << endl;
-        cout << "---" << endl;
     }
+
+    cout << "---" << endl;
 }
 
-/*
- * Owner: Khaled Taha
- */
 void Stack::clear() {
     top = -1;
     cout << "Stack cleared successfully." << endl;
