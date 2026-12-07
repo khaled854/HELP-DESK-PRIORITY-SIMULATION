@@ -214,70 +214,80 @@ void HelpDesk::viewPendingRequests(){
         cout << "\n Total pending requests: " << requestQueue.size() << endl;
     }
 }
-// ========================================
-// SECTION: Khaled Taha_200086386
-// ========================================
 
-/*
- * Owner: Khaled Taha
- */
+
+
+// Section 2 - Khaled Taha (200086386)
+
 bool HelpDesk::processNextRequest() {
     if (requestQueue.isEmpty()) {
         cout << "\nNo pending requests to process." << endl;
         return false;
     }
-    
+
     ServiceRequest request = requestQueue.dequeue();
-    
+
     if (request.requestId == -1) {
         return false;
     }
-    
+
     requestTree.updateStatus(request.requestId, "InProgress");
-    
+
     cout << "\n========================================" << endl;
     cout << " Processing Request " << request.requestId << endl;
     cout << "========================================" << endl;
     cout << "Customer: " << request.customerName << endl;
     cout << "Issue: " << request.issueType << endl;
-    cout << "Priority: ";
-    for (int i = 0; i < request.priority; i++) {
-        cout << "★";
+
+    cout << "Priority: " << request.priority << " (";
+
+    switch (request.priority) {
+        case 4:
+            cout << "Critical";
+            break;
+        case 3:
+            cout << "High";
+            break;
+        case 2:
+            cout << "Medium";
+            break;
+        default:
+            cout << "Low";
+            break;
     }
-    cout << " (" << request.priority << ")" << endl;
+
+    cout << ")" << endl;
     cout << "Description: " << request.description << endl;
     cout << "Status: InProgress" << endl;
     cout << "========================================" << endl;
-    
+
     return true;
 }
-/*
- * Owner: Khaled Taha
- */
+
 bool HelpDesk::resolveRequest(int requestId) {
     BSTNode* node = requestTree.search(requestId);
-    
+
     if (node == NULL) {
-        cout << "\n Error: Request " << requestId << " not found!" << endl;
+        cout << "\nError: Request " << requestId << " not found!" << endl;
         return false;
     }
-    
+
+    string resolvedTime = getCurrentTimestamp();
+
     requestTree.updateStatus(requestId, "Resolved");
-    
-    string currentTime = getCurrentTimestamp();
-    requestTree.updateResolvedTime(requestId, currentTime);
-    
+    requestTree.updateResolvedTime(requestId, resolvedTime);
+
     resolvedRequests++;
-    
+
     cout << "\n========================================" << endl;
     cout << " Request " << requestId << " RESOLVED!" << endl;
     cout << "========================================" << endl;
     cout << "Customer: " << node->data.customerName << endl;
     cout << "Issue: " << node->data.issueType << endl;
-    cout << "Resolved at: " << currentTime << endl;
+    cout << "Resolved at: " << resolvedTime << endl;
     cout << "Total Resolved: " << resolvedRequests << endl;
     cout << "========================================" << endl;
-    
+
     return true;
 }
 
