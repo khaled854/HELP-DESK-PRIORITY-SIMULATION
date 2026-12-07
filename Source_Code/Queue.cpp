@@ -53,97 +53,74 @@ int Queue::size() {
      return count;
 }
 
-// ========================================
-// SECTION 2: Khaled Taha_200086386
-// ========================================
 
-/*
- * Owner: Khaled Taha
- */
+// Section 2 - Khaled Taha (200086386)
+
 Queue::~Queue() {
-    frontIndex = -1;
-    rearIndex = -1;
-    count = 0;
+    clear();
 }
 
-/*
- * Owner: Khaled Taha
- */
 ServiceRequest Queue::dequeue() {
-    ServiceRequest empty;
-    empty.requestId = -1;
-    
     if (isEmpty()) {
-        cout << "Queue is empty! Cannot dequeue." << endl;
-        return empty;
+        cout << "Queue is empty!" << endl;
+        return ServiceRequest{};
     }
-    
-    int highestIndex = getHighestPriority();
-    ServiceRequest removed = data[highestIndex];
-    
-    for (int i = highestIndex; i < count - 1; i++) {
+
+    int index = getHighestPriority();
+    ServiceRequest removed = data[index];
+
+    for (int i = index; i < count - 1; i++) {
         data[i] = data[i + 1];
     }
-    
+
     count--;
-    rearIndex--;
-    
+
     if (count == 0) {
         frontIndex = -1;
         rearIndex = -1;
+    } else {
+        rearIndex = count - 1;
     }
-    
+
     return removed;
 }
 
-
-/*
- * Owner: Khaled Taha
- */
 bool Queue::isFull() {
-    return (count == MAX_SIZE);
+    return count >= MAX_SIZE;
 }
 
-
-/*
- * Owner: Khaled Taha
- */
 void Queue::display() {
-    cout << "\n=== Priority Queue ===" << endl;
-    
     if (isEmpty()) {
-        cout << "Queue is empty." << endl;
+        cout << "Queue is empty!" << endl;
         return;
     }
 
-/*
- * Owner: Khaled Taha
- */
-void Queue::clear() {
-    frontIndex = -1;
-    rearIndex = -1;
-    count = 0;
-    cout << "Queue cleared successfully." << endl;
+    cout << "\nPriority Queue:" << endl;
+
+    for (int i = 0; i < count; i++) {
+        cout << "Request ID: " << data[i].requestId
+             << ", Priority: " << data[i].priority << endl;
+    }
 }
 
-/*
- * Owner: Khaled Taha
- */
+void Queue::clear() {
+    count = 0;
+    frontIndex = -1;
+    rearIndex = -1;
+}
+
 int Queue::getHighestPriority() {
     if (isEmpty()) {
         return -1;
     }
-    
+
     int highestIndex = 0;
-    int highestPriority = data[0].priority;
-    
+
     for (int i = 1; i < count; i++) {
-        if (data[i].priority > highestPriority) {
-            highestPriority = data[i].priority;
+        if (data[i].priority > data[highestIndex].priority) {
             highestIndex = i;
         }
     }
-    
+
     return highestIndex;
 }
-
