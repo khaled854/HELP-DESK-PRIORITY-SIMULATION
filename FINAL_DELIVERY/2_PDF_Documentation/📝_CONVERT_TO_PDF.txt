@@ -1,0 +1,96 @@
+=========================================
+  PDF CONVERSION INSTRUCTIONS
+  CS212 - Project #89 - Team 89
+=========================================
+
+FILE TO CONVERT:
+PROJECT_DOCUMENTATION_TEMPLATE.md
+
+=========================================
+STEPS TO FOLLOW:
+=========================================
+
+STEP 1: Open the Template
+--------------------------
+✓ Open: PROJECT_DOCUMENTATION_TEMPLATE.md
+✓ Copy ALL content (Ctrl+A, Ctrl+C)
+
+STEP 2: Create Word Document
+-----------------------------
+✓ Open Microsoft Word or Google Docs
+✓ Paste content (Ctrl+V)
+
+STEP 3: Format the Document
+----------------------------
+✓ Font: Arial or Times New Roman
+✓ Title: 18pt, Bold
+✓ Main Headers: 14pt, Bold  
+✓ Sub-headers: 12pt, Bold
+✓ Body text: 12pt, Regular
+✓ Add page numbers (bottom center)
+✓ Add cover page:
+  - University logo
+  - Project title
+  - Team info
+  - Date
+
+STEP 4: Add Screenshots
+-----------------------
+⚠️ IMPORTANT: Take screenshots first!
+
+How to take screenshots:
+1. Run: Source_Code/HelpDesk.exe
+2. Test each menu option
+3. Press Win+Shift+S to capture
+4. Save 10-15 images
+
+Add screenshots at marked locations:
+- Look for: [INSERT SCREENSHOT HERE]
+- Insert your screenshots there
+- Add captions under each image
+
+STEP 5: Export as PDF
+---------------------
+✓ File → Save As
+✓ Format: PDF
+✓ Filename: Project_Documentation_Team89.pdf
+✓ Quality: High/Print quality
+
+STEP 6: Save to Project
+-----------------------
+✓ Save PDF in folder: Report/
+✓ Filename: Project_Documentation_Team89.pdf
+
+STEP 7: Upload to GitHub
+-------------------------
+Open terminal in project folder:
+  
+  git add Report/Project_Documentation_Team89.pdf
+  git commit -m "Add final project documentation PDF"
+  git push origin main
+
+=========================================
+ESTIMATED TIME: 1-2 hours
+=========================================
+
+30 min - Formatting
+20 min - Screenshots  
+20 min - Insert images & captions
+10 min - Final review
+10 min - Export & upload
+
+=========================================
+CHECKLIST:
+=========================================
+
+Before submitting, verify:
+[ ] Cover page has university logo
+[ ] All team member names present
+[ ] Screenshots are clear and visible
+[ ] All sections are complete
+[ ] Page numbers are present
+[ ] File is named correctly
+[ ] PDF is uploaded to GitHub
+[ ] File opens correctly
+
+=========================================
