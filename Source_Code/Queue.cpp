@@ -60,10 +60,13 @@ Queue::~Queue() {
     clear();
 }
 
+
 ServiceRequest Queue::dequeue() {
     if (isEmpty()) {
         cout << "Queue is empty!" << endl;
-        return ServiceRequest{};
+        ServiceRequest empty{};
+        empty.requestId = -1;         
+        return empty;
     }
 
     int index = getHighestPriority();
@@ -89,16 +92,24 @@ bool Queue::isFull() {
     return count >= MAX_SIZE;
 }
 
+
 void Queue::display() {
     if (isEmpty()) {
         cout << "Queue is empty!" << endl;
         return;
     }
 
-    cout << "\nPriority Queue:" << endl;
+    int next = getHighestPriority();
+
+    cout << "\nPriority Queue (" << count << " request(s)):" << endl;
+    cout << "  [NEXT] Request ID: " << data[next].requestId
+         << ", Priority: " << data[next].priority << endl;
 
     for (int i = 0; i < count; i++) {
-        cout << "Request ID: " << data[i].requestId
+        if (i == next) {
+            continue;
+        }
+        cout << "         Request ID: " << data[i].requestId
              << ", Priority: " << data[i].priority << endl;
     }
 }
