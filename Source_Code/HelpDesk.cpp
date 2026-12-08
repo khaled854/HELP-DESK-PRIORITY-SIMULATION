@@ -229,13 +229,13 @@ bool HelpDesk::assignAgentToRequest(int requestId, int agentId) {
  
 int HelpDesk::createRequest(string customerName, string issueType,
                              string description, int priority) {
-    // Validate customer name is not empty
+    
     if (customerName.empty() || customerName.find_first_not_of(' ') == string::npos) {
         cout << "\n Error: Customer name cannot be empty!" << endl;
         return -1;
     }
     
-    // Validate priority is in range 1-4
+    
     if (priority < 1 || priority > 4) {
         cout << "\n Error: Priority must be between 1 and 4!" << endl;
         return -1;
@@ -260,8 +260,8 @@ bool HelpDesk::escalateRequest(int requestId, string agentName, string reason) {
     if (found == nullptr) {
         return false;
     }
+
     
-    // Cannot escalate a resolved request
     if (found->data.status == "Resolved") {
         cout << "\n Error: Cannot escalate a resolved request!" << endl;
         return false;
