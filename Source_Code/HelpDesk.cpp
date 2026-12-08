@@ -18,142 +18,210 @@ HelpDesk :: HelpDesk (){
 // SECTION: Mariam alaa - 200066693
 // ========================================
 
-/*
-
- * Owner: Mariam Alaa
- */
-HelpDesk::HelpDesk() {
-    // TODO: Implemented by Mariam Alaa
-    // Initialize nextRequestId, counters
+HelpDesk::~HelpDesk() {
+    cout << "\n Goodbye! HelpDesk system closed." << endl;
 }
 
 /*
  * Owner: mariam alaa
  */
-helpdesk::~helpdesk(){
-    cout << "\n goodbye! helpdesk seswtm closed."endl ;
-}
-
-/*
- * Owner: mariam alaa
- */
-string helpdesk :: getCurrentTimestamp(){
-    time_t now = time (0);
-    tm* ltm = localtime (&now);
-    char buffer [20];
-    stfrtime (buffer, sizeof (buffer), "%y-%m-%d %H:%M:%S", Itm);
+string HelpDesk::getCurrentTimestamp() {
+    time_t now = time(0);
+    tm* ltm = localtime(&now);
+    char buffer[20];
+    strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", ltm);
     return string(buffer);
 }
 
 /*
  * Owner: mariam alaa
  */
-int helpdesk::getNextRequestId(){
+int HelpDesk::getNextRequestId() {
     int id = nextRequestId;
     nextRequestId++;
     return id;
 }
 
-
 /*
  * Owner: mariam alaa
  */
 void HelpDesk::displayStatistics() {
- 
+
     cout << "\n========================================" << endl;
     cout << "       SYSTEM STATISTICS" << endl;
     cout << "========================================" << endl;
-     cout << "========================================" << endl;
 
-cout << " Total Requests created : " << totalRequests << endl;
-cout << " Pending Requests       : " << requestQueue.size() << endl;
-cout << " Resolved Requests      : " << resolvedRequests << endl;
-cout << " Escalated Requests     : " << escalationstack.size() << endl;
-cout << " Total Agents           : " << agentList.getCount() << endl;
-cout << " Requests in BST        : " << requesttree.getCount() << endl;
+    cout << " Total Requests created : " << totalRequests << endl;
+    cout << " Pending Requests       : " << requestQueue.size() << endl;
+    cout << " Resolved Requests      : " << resolvedRequests << endl;
+    cout << " Escalated Requests     : " << escalationStack.size() << endl;
+    cout << " Total Agents           : " << agentList.getCount() << endl;
+    cout << " Requests in BST        : " << requestTree.getCount() << endl;
 
-double resolutionRate = 0.0;
-if (toatlRequests > 0 ){
-resolutionRate = (double)resolvedRequests / totalRequests *100.0;
-}
-cout << " Resolution Rate       : " << resolutionRate << "%" << endl;
+    double resolutionRate = 0.0;
+    if (totalRequests > 0) {
+        resolutionRate = (double)resolvedRequests / totalRequests * 100.0;
+    }
+    cout << " Resolution Rate        : " << resolutionRate << "%" << endl;
 
-cout << "=============================================" << endl;
+    cout << "=============================================" << endl;
 }
 
 /*
  * Owner: mariam alaa
  */
 
-void HelpDesk::SortRequestsByPriority(){
-    cout << "/n Sorting requests by priority.... " << endl;
-int n = requestQueue.size();
-for (int i = 0; i < n-1; i++ ){
-    bool swapped = false;
-    for (int j = 0; j < n-i-1; j++) {
-        if(requestQueue.data[j].priority < requestQueue.data[j+1].priority){
-            request temp = requestQueue.data[j];
-            requestQueue.data[j] = requestQueue.data[j+1];
-            requestQueue.data[j+1] = temp;
-            swapped = true;
+void HelpDesk::SortRequestsByPriority() {
+    cout << "\n Sorting requests by priority.... " << endl;
+    int n = requestQueue.size();
+    for (int i = 0; i < n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j < n - i - 1; j++) {
+            if (requestQueue.data[j].priority < requestQueue.data[j + 1].priority) {
+                Request temp = requestQueue.data[j];
+                requestQueue.data[j] = requestQueue.data[j + 1];
+                requestQueue.data[j + 1] = temp;
+                swapped = true;
 
+            }
+        }
+        if (!swapped) {
+            break;
         }
     }
-    if (!swapped){
-    break;
-    }
-}
-cout << " requests sorted successfully !" << endl;
-}
-
-
-/*
- * Owner: mariam alaa
- */
-void HelpDesk::SortRequestsByPriority(){
-    cout << "/n Sorting requests by priority.... " << endl;
-int n = requestQueue.size();
-for (int i = 0; i < n-1; i++ ){
-    bool swapped = false;
-    for (int j = 0; j < n-i-1; j++) {
-        if(requestQueue.data[j].priority < requestQueue.data[j+1].priority){
-            request temp = requestQueue.data[j];
-            requestQueue.data[j] = requestQueue.data[j+1];
-            requestQueue.data[j+1] = temp;
-            swapped = true;
-
-        }
-    }
-    if (!swapped){
-    break;
-    }
-}
-cout << " requests sorted successfully !" << endl;
+    cout << " Requests sorted successfully!" << endl;
 }
 
 /*
  * Owner: mariam alaa
  */
 void HelpDesk::linearSearchAgent(string name) {
-    cout << "\n Saerching for agent : " << name << "..." << endl;
-Node* current = agentList.head;
-while (curren != NULL){
-    IF (current->data.name == name){
-cout << "\n Agent found!" << endl;
-cout << "Agent ID                 :"<< current->data.agentId << endl;
-cout << "Name                     :"<< current->data.name << endl;
-cout << "Specialization           :"<< current->data.specialization << endl;
-cout << "Email                    :"<< current->data.email << endl;
-cout << "Phone                    :"<< current->data.phoneNumber << endl;
-cout << "Assigned Requests        :"<< current->data.assignedRequests << endl;
-cout << "Availability Status      :"<< (current->data.isAvailable ? "Available":"Busy") << endl;
-    return;
+    cout << "\n Searching for agent : " << name << "..." << endl;
+    Node* current = agentList.head;
+    while (current != NULL) {
+        if (current->data.name == name) {
+            cout << "\n Agent found!" << endl;
+            cout << "Agent ID                 :" << current->data.agentId << endl;
+            cout << "Name                     :" << current->data.name << endl;
+            cout << "Specialization           :" << current->data.specialization << endl;
+            cout << "Email                    :" << current->data.email << endl;
+            cout << "Phone                    :" << current->data.phoneNumber << endl;
+            cout << "Assigned Requests        :" << current->data.assignedRequests << endl;
+            cout << "Availability Status      :" << (current->data.isAvailable ? "Available" : "Busy") << endl;
+            return;
+        }
+        current = current->next;
     }
-    current = current->next;
+
+    cout << "Agent not found." << endl;
+}
+bool HelpDesk::processEscalation() {
+    if (escalationStack.isEmpty()) {
+        cout << "\n No escalations to process." << endl;
+        return false;
+    }
+    Escalation esc = escalationStack.pop();
+
+    cout << "\n--- Escalation Details ---" << endl;
+    cout << "request ID     : " << esc.requestId << endl;
+    cout << "Reason         : " << esc.reason << endl;
+    cout << "Time           : " << esc.timestamp << endl;
+    BSTNode* request = requestTree.search(esc.requestId);
+    if (request != NULL) {
+        request->data.status = "Critical";
+    }
+    cout << "\n Escalation processed!" << endl;
+    return true;
 }
 
-cout << "Agent not found." << endl;
+/*
+ * Owner: mariam alaa
+ */
+bool HelpDesk::addAgent(int agentId, string name, string specialization, string email, string phoneNumber) {
+    bool success = agentList.insertAgent(agentId, name, specialization, email, phoneNumber);
+    if (success) {
+        cout << "\n Agent added successfully!" << endl;
+        cout << "Agent ID                : " << agentId << endl;
+        cout << "Name                    : " << name << endl;
+        cout << "Specialization          : " << specialization << endl;
+        cout << "Email                   : " << email << endl;
+        cout << "Phone                   : " << phoneNumber << endl;
+    }
+    else {
+        cout << "\n Error: Agent ID already exists!" << endl;
+    } return success;
 }
+
+/*
+ * Owner: mariam alaa
+ */
+bool HelpDesk::searchRequestById(int requestId) {
+    BSTNode* node = requestTree.search(requestId);
+    if (node != NULL)
+    {
+        cout << "\n Request found!" << endl;
+        cout << "Request ID     : " << node->data.requestId << endl;
+        cout << "Priority       : " << node->data.priority << endl;
+        cout << "Status         : " << node->data.status << endl;
+        cout << "Assigned       : " << node->data.assignedAgent << endl;
+        return true;
+    }
+    else {
+        cout << "\n Request not found!" << endl;
+        return false;
+    }
+}
+
+/*
+ * Owner: mariam alaa
+ */
+bool HelpDesk::removeAgent(int agentId) {
+    Node* agent = agentList.searchAgent(agentId);
+    if (agent == NULL) {
+        cout << "\n Error: Agent not found!" << endl;
+        return false;
+    }
+    if (agent->data.assignedRequests > 0) {
+        cout << "\n Warning: This agent has " << agent->data.assignedRequests << " assigned request(s)!" << endl;
+    }
+    bool success = agentList.deleteAgent(agentId);
+    if (success) {
+        cout << "\n Agent removed successfully!" << endl;
+    }
+    return success;
+}
+
+/*
+ * Owner: mariam alaa
+ */
+bool HelpDesk::assignAgentToRequest(int requestId, int agentId) {
+    BSTNode* request = requestTree.search(requestId);
+    if (request == NULL) {
+        cout << "\n request not found!" << endl;
+        return false;
+    }
+    Node* agent = agentList.searchAgent(agentId);
+    if (agent == NULL) {
+        cout << "\n Agent not found!" << endl;
+        return false;
+    }
+    if (!agent->data.isAvailable) {
+        cout << "\n Agent is not available!" << endl;
+        return false;
+    }
+    // Free the old agent if this request already had one
+    Node* oldAgent = agentList.searchAgent(request->data.assignedAgent);
+    if (oldAgent != NULL && oldAgent->data.assignedRequests > 0) {
+        oldAgent->data.assignedRequests--;
+        if (oldAgent->data.assignedRequests == 0) {
+            oldAgent->data.isAvailable = true;
+        }
+    }
+    request->data.assignedAgent = agentId;
+    agent->data.assignedRequests++;
+    agent->data.isAvailable = false;
+    cout << "\n Agent assigned successfully!" << endl;
+    return true;
 }
 
 
