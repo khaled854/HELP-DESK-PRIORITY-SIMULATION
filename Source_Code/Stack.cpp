@@ -1,0 +1,132 @@
+
+
+#include "Stack.h"
+
+//Owner: Omar Mohamed
+
+Stack::Stack() {
+
+top = -1;
+
+}
+
+//Owner: Omar Mohamed
+
+bool Stack::push(int requestId, string agentName, string reason, string timestamp, int priorityLevel) {
+
+if (isFull()) {
+
+return false;
+
+}
+
+top++;
+
+Escalation newEscalation;
+
+newEscalation.requestId = requestId;
+
+newEscalation.agentName = agentName;
+
+newEscalation.reason = reason;
+
+newEscalation.timestamp = timestamp;
+
+newEscalation.priorityLevel = priorityLevel;
+
+data[top] = newEscalation;
+
+return true;
+
+}
+
+//Owner: Omar Mohamed
+Escalation Stack::pop() {
+
+Escalation empty;
+
+empty.requestId = -1;
+
+if (isEmpty()) {
+
+cout << "Stack is empty! Cannot pop escalation." << endl;
+
+return empty;
+
+}
+Escalation poppedEscalation = data[top];
+top--;
+return poppedEscalation;
+
+}
+
+//Owner: Omar Mohamed
+Escalation Stack::peek() {
+
+Escalation empty;
+
+empty.requestId = -1;
+
+if (isEmpty()) {
+
+return empty;
+}
+return data[top];
+}
+
+//Owner: Omar Mohamed
+bool Stack::isEmpty() {
+
+if (top == -1) {
+
+return true;
+
+} else {
+return false;
+}
+}
+
+
+
+// Section 2 - Khaled Taha (200086386)
+
+Stack::~Stack() {
+    top = -1;
+}
+
+bool Stack::isFull() {
+    return top == MAX_SIZE - 1;
+}
+
+int Stack::size() {
+    return top + 1;
+}
+
+void Stack::display() {
+    cout << "\n=== Escalations Stack ===" << endl;
+    if (isEmpty()) {
+        cout << "No escalations in stack." << endl;
+        return;
+    }
+    cout << "Total Escalations: " << size() << endl;
+    for (int i = top; i >= 0; i--) {
+        cout << "---" << endl;
+        cout << "Position " << (top - i + 1) << ":" << endl;
+        cout << "  Request ID: " << data[i].requestId << endl;
+        cout << "  Agent: " << data[i].agentName << endl;
+        cout << "  Reason: " << data[i].reason << endl;
+        cout << "  Time: " << data[i].timestamp << endl;
+        cout << "  Priority: " << data[i].priorityLevel << endl;
+    }
+    cout << "---" << endl;
+}
+
+
+void Stack::clear() {
+    if (isEmpty()) {
+        cout << "Stack is already empty." << endl;
+        return;
+    }
+    top = -1;
+    cout << "Stack cleared successfully." << endl;
+}
