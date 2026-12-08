@@ -14,18 +14,24 @@ A comprehensive help desk ticketing system implementing core data structures (St
 
 ---
 
-## 👥 Team Distribution
+## 👥 Team Information
 
-| Member | Functions | Responsibility |
-|--------|-----------|----------------|
-| عمر محمد | 13 | Stack Basics, Queue Basics, HelpDesk Integration |
-| خالد طه | 13 | Stack Advanced, Queue Advanced, Processing |
-| نور محمد | 14 | LinkedList Complete |
-| هبه رجب | 21 | BST Complete All Operations |
-| مريم علاء | 13 | HelpDesk Core, Search/Sort Algorithms |
-| نور وائل | 13 | Main Menu, Validation, Testing, View Functions |
+**Team Number**: 89  
+**Section**: 7201  
+**Team Size**: 6 Members
 
-**See [BALANCED_DISTRIBUTION.md](BALANCED_DISTRIBUTION.md) for detailed function assignments.**
+| # | Member Name | University ID | Responsibility |
+|---|-------------|---------------|----------------|
+| 1 | **Khaled Taha** | 200086386 | **Team Leader** - Stack Advanced, Queue Advanced, Processing (13 functions) |
+| 2 | Omar Mohamed | 200066457 | Stack Basics, Queue Basics, HelpDesk Integration (13 functions) |
+| 3 | Nour Wael Mohamed | 200069179 | Main Menu, Validation, Testing, View Functions (13 functions) |
+| 4 | Mariam Alaa | 200066693 | HelpDesk Core, Search/Sort Algorithms (13 functions) |
+| 5 | Nour Mohamed Zaki | 200082524 | LinkedList Complete Implementation (14 functions) |
+| 6 | Heba Ragab | 200082126 | BST Complete All Operations (21 functions) |
+
+**Total Functions**: 87
+
+**See [TEAM_INFORMATION.md](TEAM_INFORMATION.md) and [BALANCED_DISTRIBUTION.md](BALANCED_DISTRIBUTION.md) for detailed assignments.**
 
 ---
 
