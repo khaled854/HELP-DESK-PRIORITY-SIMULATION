@@ -104,14 +104,11 @@ int Stack::size() {
 
 void Stack::display() {
     cout << "\n=== Escalations Stack ===" << endl;
-
     if (isEmpty()) {
         cout << "No escalations in stack." << endl;
         return;
     }
-
     cout << "Total Escalations: " << size() << endl;
-
     for (int i = top; i >= 0; i--) {
         cout << "---" << endl;
         cout << "Position " << (top - i + 1) << ":" << endl;
@@ -121,11 +118,15 @@ void Stack::display() {
         cout << "  Time: " << data[i].timestamp << endl;
         cout << "  Priority: " << data[i].priorityLevel << endl;
     }
-
     cout << "---" << endl;
 }
 
+
 void Stack::clear() {
+    if (isEmpty()) {
+        cout << "Stack is already empty." << endl;
+        return;
+    }
     top = -1;
     cout << "Stack cleared successfully." << endl;
 }
