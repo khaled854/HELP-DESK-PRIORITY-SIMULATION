@@ -217,6 +217,7 @@ void HelpDesk::viewPendingRequests(){
 
 
 
+
 // Section 2 - Khaled Taha (200086386)
 
 bool HelpDesk::processNextRequest() {
@@ -233,33 +234,37 @@ bool HelpDesk::processNextRequest() {
 
     requestTree.updateStatus(request.requestId, "InProgress");
 
-    cout << "\n========================================" << endl;
+    cout << endl;
+    cout << "========================================" << endl;
     cout << " Processing Request " << request.requestId << endl;
     cout << "========================================" << endl;
-    cout << "Customer: " << request.customerName << endl;
-    cout << "Issue: " << request.issueType << endl;
 
+    cout << "customer: " << request.customerName << endl;
+    cout << "issue: " << request.issueType << endl;
     cout << "Priority: " << request.priority << " (";
 
     switch (request.priority) {
         case 4:
-            cout << "Critical";
+            cout << "critical";
             break;
+
         case 3:
-            cout << "High";
+            cout << "high";
             break;
+
         case 2:
-            cout << "Medium";
+            cout << "medium";
             break;
+
         default:
-            cout << "Low";
+            cout << "low";
             break;
     }
 
     cout << ")" << endl;
-    cout << "Description: " << request.description << endl;
-    cout << "Status: InProgress" << endl;
-    cout << "========================================" << endl;
+    cout << "description: " << request.description << endl;
+    cout << "status: inProgress" << endl;
+    cout << "================================" << endl;
 
     return true;
 }
@@ -268,7 +273,8 @@ bool HelpDesk::resolveRequest(int requestId) {
     BSTNode* node = requestTree.search(requestId);
 
     if (node == NULL) {
-        cout << "\nError: Request " << requestId << " not found!" << endl;
+        cout << "\nError: Request " << requestId
+             << " not found " << endl;
         return false;
     }
 
@@ -279,9 +285,11 @@ bool HelpDesk::resolveRequest(int requestId) {
 
     resolvedRequests++;
 
-    cout << "\n========================================" << endl;
+    cout << endl;
+    cout << "========================================" << endl;
     cout << " Request " << requestId << " RESOLVED!" << endl;
     cout << "========================================" << endl;
+
     cout << "Customer: " << node->data.customerName << endl;
     cout << "Issue: " << node->data.issueType << endl;
     cout << "Resolved at: " << resolvedTime << endl;
@@ -290,7 +298,6 @@ bool HelpDesk::resolveRequest(int requestId) {
 
     return true;
 }
-
 
 /*
  * Owner: mariam alaa
