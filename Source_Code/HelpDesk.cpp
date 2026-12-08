@@ -239,42 +239,57 @@ bool HelpDesk::processNextRequest() {
     cout << " Processing Request " << request.requestId << endl;
     cout << "========================================" << endl;
 
-    cout << "customer: " << request.customerName << endl;
-    cout << "issue: " << request.issueType << endl;
+    cout << "Customer: " << request.customerName << endl;
+    cout << "Issue: " << request.issueType << endl;
     cout << "Priority: " << request.priority << " (";
 
     switch (request.priority) {
         case 4:
-            cout << "critical";
+            cout << "Critical";
             break;
 
         case 3:
-            cout << "high";
+            cout << "High";
             break;
 
         case 2:
-            cout << "medium";
+            cout << "Medium";
             break;
 
         default:
-            cout << "low";
+            cout << "Low";
             break;
     }
 
     cout << ")" << endl;
-    cout << "description: " << request.description << endl;
-    cout << "status: inProgress" << endl;
-    cout << "================================" << endl;
+    cout << "Description: " << request.description << endl;
+    cout << "Status: InProgress" << endl;
+    cout << "========================================" << endl;
 
     return true;
 }
 
+// FIX BUG-01 + BUG-02: only a request that is "InProgress" can be resolved
 bool HelpDesk::resolveRequest(int requestId) {
     BSTNode* node = requestTree.search(requestId);
 
     if (node == NULL) {
         cout << "\nError: Request " << requestId
-             << " not found " << endl;
+             << " not found." << endl;
+        return false;
+    }
+
+    // BUG-01: request was already resolved
+    if (node->data.status == "Resolved") {
+        cout << "\nError: Request " << requestId
+             << " is already resolved." << endl;
+        return false;
+    }
+
+    // BUG-02: request was never processed (still waiting in the queue)
+    if (node->data.status != "InProgress") {
+        cout << "\nError: Request " << requestId
+             << " must be processed before it can be resolved." << endl;
         return false;
     }
 
