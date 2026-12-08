@@ -5,65 +5,85 @@
 //Owner: Omar Mohamed
 
 Stack::Stack() {
-    top = -1;
+
+top = -1;
+
 }
 
 //Owner: Omar Mohamed
 
 bool Stack::push(int requestId, string agentName, string reason, string timestamp, int priorityLevel) {
-     if (isFull()) {
-        return false;
-    }
 
-    top++;
+if (isFull()) {
 
-    Escalation newEscalation;
-    newEscalation.requestId = requestId;
-    newEscalation.agentName = agentName;
-    newEscalation.reason = reason;
-    newEscalation.timestamp = timestamp;
-    newEscalation.priorityLevel = priorityLevel;
+return false;
 
-    data[top] = newEscalation;
-    return true;
-     
+}
+
+top++;
+
+Escalation newEscalation;
+
+newEscalation.requestId = requestId;
+
+newEscalation.agentName = agentName;
+
+newEscalation.reason = reason;
+
+newEscalation.timestamp = timestamp;
+
+newEscalation.priorityLevel = priorityLevel;
+
+data[top] = newEscalation;
+
+return true;
+
 }
 
 //Owner: Omar Mohamed
 Escalation Stack::pop() {
-      Escalation empty;
-    empty.requestId = -1;
 
-    if (isEmpty()) {
-        cout << "Stack is empty! Cannot pop escalation." << endl;
-        return empty;
-    }
+Escalation empty;
 
-    Escalation poppedEscalation = data[top];
-    top--;
-    return poppedEscalation;
-    
+empty.requestId = -1;
+
+if (isEmpty()) {
+
+cout << "Stack is empty! Cannot pop escalation." << endl;
+
+return empty;
+
+}
+Escalation poppedEscalation = data[top];
+top--;
+return poppedEscalation;
+
 }
 
 //Owner: Omar Mohamed
 Escalation Stack::peek() {
-      Escalation empty;
-    empty.requestId = -1;
 
-    if (isEmpty()) {
-        return empty;
-    }
+Escalation empty;
 
-    return data[top];
+empty.requestId = -1;
+
+if (isEmpty()) {
+
+return empty;
+}
+return data[top];
 }
 
 //Owner: Omar Mohamed
 bool Stack::isEmpty() {
-     if (top == -1) {
-        return true;
-    } else {
-        return false;
-    }
+
+if (top == -1) {
+
+return true;
+
+} else {
+return false;
+}
 }
 
 
