@@ -1,12 +1,12 @@
-# Compiled Object files
-*.o
-*.obj
+# Compiled Object files (keeping .exe for demonstration)
+# *.o
+# *.obj
 
-# Executables
-*.exe
-*.out
-HelpDesk
-HelpDesk.exe
+# Executables (keeping .exe for demonstration)
+# *.exe
+# *.out
+# HelpDesk
+# HelpDesk.exe
 
 # Compiler-generated files
 *.d
