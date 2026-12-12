@@ -302,11 +302,7 @@ Comprehensive test cases documented in Excel workbooks (see `/Tests` folder):
 | Request ID | Must exist in BST | "Not found" error |
 | Agent ID | Must be unique on add | "ID exists" error |
 
-### Business Rules
-- ⚠️ Agents with active assignments cannot be removed
-- ⚠️ Only "InProgress" requests can be resolved
-- ⚠️ Resolved requests cannot be escalated
-- ⚠️ Request IDs are auto-generated (sequential)
+
 
 ---
 
