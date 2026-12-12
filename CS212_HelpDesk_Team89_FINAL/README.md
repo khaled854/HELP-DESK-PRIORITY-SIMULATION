@@ -31,14 +31,18 @@ A comprehensive **Help-Desk Priority Simulation System** implemented in C++ that
 
 ## 👥 Team Members
 
-| Name | University ID | Role | GitHub |
-|------|---------------|------|--------|
-| Khaled Taha | 200086386 | Team Leader | [@khaled854](https://github.com/khaled854) |
-| Omar Mohamed | 200066457 | Developer | - |
-| Nour Wael Mohamed | 200069179 | Developer | - |
-| Mariam Alaa | 200066693 | Developer | - |
-| Nour Mohamed Zaki | 200082524 | Developer | - |
-| Heba Ragab | 200082126 | Developer | - |
+## 👥 Team Members
+
+## 👥 Team Members
+
+| Name | University ID | Role | GitHub Profile |
+|:---|:---:|:---:|:---:|
+| Khaled Taha | 200086386 | Team Leader | [khaled854](https://github.com/khaled854) |
+| Omar Mohamed | 200066457 | Developer | [omarinioo](https://github.com/omarinioo) |
+| Nour Wael Mohamed | 200069179 | Developer | [nourrrwaell](https://github.com/nourrrwaell) |
+| Mariam Alaa | 200066693 | Developer | [mariam3laa19](https://github.com/mariam3laa19) |
+| Nour Mohamed Zaki | 200082524 | Developer | [nourzaki200082](https://github.com/nourzaki200082) |
+| Heba Ragab | 200082126 | Developer | [HebaRagab6](https://github.com/HebaRagab6) |
 
 ---
 
