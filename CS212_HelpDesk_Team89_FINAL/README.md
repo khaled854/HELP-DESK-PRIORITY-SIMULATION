@@ -401,12 +401,3 @@ This is an academic project and is not open for external contributions. However,
 
 For project-related inquiries, please open an issue in this repository.
 
----
-
-<div align="center">
-
-### ⭐ If this project helped you understand data structures better, please star it!
-
-**Made with ❤️ by Team 89**
-
-</div>
